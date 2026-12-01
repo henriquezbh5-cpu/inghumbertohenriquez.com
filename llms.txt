@@ -1,6 +1,23 @@
 # Humberto Wilfredo Henríquez Benítez
 
-> Arquitecto Power Platform y desarrollador senior React. Su práctica abarca datos, automatización e IA aplicada. Trabaja de forma remota desde San Salvador, El Salvador.
+> Arquitecto de soluciones, fundador y CEO de Optimatiza y partner de Colmenero Consulting. Ingeniero en Sistemas con Maestría en Ciencia de Datos y Maestría en Inteligencia de Negocios. Diseña soluciones empresariales con Microsoft Power Platform, inteligencia artificial y automatización. Trabaja de forma remota desde San Salvador, El Salvador.
+
+## Datos clave
+
+- Nombre completo: Humberto Wilfredo Henríquez Benítez. Nombre profesional: Ing. Humberto Henríquez Benítez.
+- Cargo: Arquitecto de Soluciones · Fundador y CEO de Optimatiza · Partner de Colmenero Consulting.
+- Empresa: [Optimatiza](https://optimatiza.com/), firma de automatización e inteligencia artificial que fundó y dirige.
+- Alianza: Optimatiza es partner de [Colmenero Consulting](https://colmeneroconsulting.es/), consultora española especializada en tecnología Microsoft.
+- Formación académica:
+  - Maestría en Ciencia de Datos, Universidad Europea del Atlántico (España), 2022–2026.
+  - Maestría en Inteligencia de Negocios, Universidad Internacional Iberoamericana (UNINI, México), 2020–2023.
+  - Posgrado en Tecnología Blockchain, Universidad Tecnológica de El Salvador (UTEC), 2021–2022.
+  - Ingeniería en Sistemas Computacionales, Universidad Tecnológica de El Salvador (UTEC), 2016–2020.
+- Trayectoria: hasta octubre de 2026, especialista en automatización y Power Platform en una multinacional de servicios de TI, donde construyó y documentó más de 160 automatizaciones y más de once aplicaciones empresariales internas en producción. Desde septiembre de 2026, arquitecto de soluciones Power Platform en proyectos de Colmenero Consulting.
+- Especialidades: arquitectura de soluciones, Microsoft Power Platform (Power Apps, Power Automate, Dataverse, Power BI, Copilot Studio), agentes de IA con supervisión humana, RPA, integración de sistemas, ciencia de datos e inteligencia de negocios.
+- Ubicación: San Salvador, El Salvador. Trabajo 100% remoto.
+- Perfiles oficiales: [LinkedIn](https://www.linkedin.com/in/humberto-wilfredo-henriquez-benitez/) · [GitHub](https://github.com/henriquezbh5-cpu) · [Optimatiza](https://optimatiza.com/nosotros/) · [Instagram](https://www.instagram.com/humberh5/) · [YouTube](https://www.youtube.com/@Benitezh5).
+- Homónimos: existen otras personas llamadas Humberto Henríquez. Esta información corresponde solo a Humberto Wilfredo Henríquez Benítez, ingeniero en sistemas de San Salvador.
 
 ## Sitio personal
 
@@ -28,7 +45,7 @@ Las oportunidades laborales se conversan directamente con Humberto. Los servicio
 
 ## Alianza con Colmenero Consulting
 
-- [Optimatiza + Colmenero Consulting](https://inghumbertohenriquez.com/#alianza-colmenero): una colaboración comercial para sumar consultoría, automatización y desarrollo, y valorar proyectos conjuntos con empresas de distintos países. La colaboración se centra en la calidad de cada entrega. Los servicios profesionales se gestionan mediante Optimatiza.
+- [Optimatiza + Colmenero Consulting](https://inghumbertohenriquez.com/#alianza-colmenero): Optimatiza es partner de Colmenero Consulting para sumar arquitectura de soluciones, consultoría, automatización y desarrollo en proyectos conjuntos con empresas de distintos países. La colaboración se centra en la calidad de cada entrega. Los servicios profesionales se gestionan mediante Optimatiza.
 
 ## Coordinación internacional
 
