@@ -13,7 +13,7 @@
   - Master’s degree in Business Intelligence, Universidad Internacional Iberoamericana (UNINI, Mexico), 2020–2023.
   - Postgraduate degree in Blockchain Technology, Universidad Tecnológica de El Salvador (UTEC), 2021–2022.
   - Computer Systems Engineering, Universidad Tecnológica de El Salvador (UTEC), 2016–2020.
-- Track record: until October 2026, automation and Power Platform specialist at a multinational IT services company, where he built and documented more than 160 automations and more than eleven internal business applications in production. Since September 2026, Power Platform solutions architect on Colmenero Consulting projects.
+- Track record: until October 2026, automation and Power Platform specialist at Netser Group, a managed IT services company, where he built and documented more than 160 automations and more than eleven internal business applications in production. Since September 2026, Power Platform solutions architect on Colmenero Consulting projects.
 - Specialties: solution architecture, Microsoft Power Platform (Power Apps, Power Automate, Dataverse, Power BI, Copilot Studio), AI agents with human oversight, RPA, systems integration, data science and business intelligence.
 - Location: San Salvador, El Salvador. Fully remote work.
 - Official profiles: [LinkedIn](https://www.linkedin.com/in/humberto-wilfredo-henriquez-benitez/) · [GitHub](https://github.com/henriquezbh5-cpu) · [Optimatiza](https://optimatiza.com/nosotros/) · [Instagram](https://www.instagram.com/humberh5/) · [YouTube](https://www.youtube.com/@Benitezh5).
