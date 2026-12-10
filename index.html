@@ -10,8 +10,20 @@
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="color-scheme" content="dark" />
+    <link
+      rel="preload"
+      href="/fonts/plus-jakarta-sans-var.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/ui/tokens.css?v=9e422249833a" />
+    <link rel="stylesheet" href="/ui/base.css?v=2148caa7532f" />
+    <link rel="stylesheet" href="/ui/home.css?v=6751acb1a8db" />
+    <link rel="stylesheet" href="/nova-companion.css?v=63eac024ac72" />
+    <link rel="stylesheet" href="/ui/nova.css?v=288b4dc029f5" />
     <script src="/js-flag.js?v=9ab490279594"></script>
-    <meta name="theme-color" content="#0d1925" />
+    <meta name="theme-color" content="#0a0d12" />
     <title>Humberto Henríquez Benítez | Arquitecto de Soluciones y CEO de Optimatiza</title>
     <meta
       name="description"
@@ -71,29 +83,13 @@
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" type="image/png" href="/favicon.png" sizes="96x96" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
-    <link
-      rel="preload"
-      href="/fonts/inter-400.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="/fonts/space-grotesk-500.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link rel="stylesheet" href="/executive.css?v=ee04e54dd81a" />
-    <link rel="stylesheet" href="/executive-experience.css?v=df4cd7fc3667" />
-    <link rel="stylesheet" href="/nova-companion.css?v=63eac024ac72" />
     <script defer src="/cosmos.js?v=ab97c8b11960"></script>
     <script defer src="/founder.js?v=840e7e0189a4"></script>
-    <script defer src="/executive-technologies.js?v=ff8aefb51381"></script>
     <script defer src="/nova.js?v=d9646272d7fa"></script>
     <script defer src="/nova-companion.js?v=4e3b4d394328"></script>
-    <script defer src="/executive.js?v=fc3f5e3b155d"></script>
+    <script defer src="/ui/site.js?v=dc6f13a4ea98"></script>
+    <script defer src="/ui/home.js?v=7536ac65628c"></script>
+    <script defer src="/ui/contact.js?v=d4e093eeded9"></script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -317,12 +313,11 @@
   ]
 }
 </script>
-    <link rel="stylesheet" href="/partnership.css?v=3562c0f66112">
   </head>
-  <body class="executive-page" id="top">
+  <body class="home" id="top">
     <a class="skip-link" href="#contenido">Ir al contenido</a>
     <header class="site-header">
-      <nav class="container header-inner" aria-label="Navegación principal">
+      <nav class="shell header-inner" aria-label="Navegación principal">
         <a class="brand" href="/"
           ><span class="brand-mark" aria-hidden="true">HH</span
           ><span class="brand-name">Humberto <br />Henríquez</span></a
@@ -332,16 +327,19 @@
           <li><a href="#enfoque">Enfoque</a></li>
           <li><a href="#trayectoria">Trayectoria</a></li>
           <li><a href="#colaboracion">Colaboración</a></li>
+          <li class="nav-cta"><a href="#contacto">Conversemos</a></li>
         </ul>
         <div class="header-actions">
-          <a class="header-contact" href="#contacto">Conversemos</a>
-          <div class="language-links" aria-label="Idioma">
+          <a class="btn btn-ghost btn-compact header-contact" href="#contacto"
+            >Conversemos</a
+          >
+          <div class="language-links" role="group" aria-label="Idioma">
             <a
               href="/"
               data-lang="es"
               lang="es"
               hreflang="es"
-              aria-label="Español"
+              aria-label="ES Español"
               aria-current="page"
               >ES</a
             ><a
@@ -349,16 +347,20 @@
               data-lang="en"
               lang="en"
               hreflang="en"
-              aria-label="English"
+              aria-label="EN English"
               >EN</a
             >
           </div>
           <button
             class="menu-toggle"
             id="navToggle"
+            type="button"
             aria-controls="navLinks"
             aria-expanded="false"
             aria-label="Abrir menú"
+            data-label-open="Abrir menú"
+            data-label-close="Cerrar menú"
+            hidden
           >
             <span></span><span></span>
           </button>
@@ -367,256 +369,562 @@
     </header>
     <main id="contenido">
       <section class="hero" aria-labelledby="hero-title">
-        <div class="container">
-          <div class="hero-grid">
-            <div class="hero-copy">
-              <p class="hero-intro">Arquitecto de Soluciones · Fundador y CEO de Optimatiza</p>
-              <h1 id="hero-title">Humberto Henríquez</h1>
-              <p class="hero-lead">Diseño, construyo y mantengo aplicaciones, integraciones y automatizaciones con tu equipo. Trabajo desde San Salvador para colaboraciones remotas internacionales: partimos del proceso de negocio y acordamos cómo construir, validar y dar continuidad a la solución.</p>
-              <div class="actions">
-                <a class="button" href="#contacto"
-                  >Conversemos sobre tu proyecto</a
-                ><a class="text-link" href="#sistemas"
-                  >Ver proyectos seleccionados</a
-                >
-              </div>
-              <div class="hero-meta">
-                <span>100% remoto</span><span>San Salvador, El Salvador</span>
-              </div>
+        <div class="shell hero-grid">
+          <div class="hero-copy">
+            <p class="hero-role">
+              Arquitecto de Soluciones · Fundador y CEO de Optimatiza
+            </p>
+            <h1 id="hero-title">Humberto Henríquez</h1>
+            <p class="hero-lead">
+              Diseño, construyo y mantengo aplicaciones, integraciones y
+              automatizaciones con tu equipo. Trabajo desde San Salvador para
+              colaboraciones remotas internacionales: partimos del proceso de
+              negocio y acordamos cómo construir, validar y dar continuidad a la
+              solución.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#contacto"
+                >Conversemos sobre tu proyecto</a
+              ><a class="btn btn-ghost" href="#sistemas"
+                >Ver proyectos seleccionados
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="/ui/icons.svg?v=1985dcea9d46#i-arrow-down"></use></svg
+              ></a>
             </div>
+            <ul class="hero-place">
+              <li>
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="/ui/icons.svg?v=1985dcea9d46#i-pin"></use>
+                </svg>
+                San Salvador, El Salvador
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="/ui/icons.svg?v=1985dcea9d46#i-globe"></use>
+                </svg>
+                100% remoto
+              </li>
+            </ul>
+            <ul class="credentials">
+              <li>
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="/ui/icons.svg?v=1985dcea9d46#i-chip"></use>
+                </svg>
+                Ingeniero en Sistemas
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="/ui/icons.svg?v=1985dcea9d46#i-degree"></use>
+                </svg>
+                Maestría en Ciencia de Datos
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="/ui/icons.svg?v=1985dcea9d46#i-degree"></use>
+                </svg>
+                Maestría en Inteligencia de Negocios
+              </li>
+              <li class="credential-alliance">
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="/ui/icons.svg?v=1985dcea9d46#i-partner"></use>
+                </svg>
+                Partner de Colmenero Consulting
+              </li>
+            </ul>
+          </div>
+          <div class="hero-visual">
             <figure class="portrait">
-              <img
-                src="/img/portrait-executive.jpg?v=57d04c02db13"
-                alt="Humberto Henríquez"
-                width="1122"
-                height="1402"
-                fetchpriority="high"
-                decoding="async"
-              />
+              <div class="portrait-photo">
+                <img
+                  src="/img/portrait-executive.jpg?v=57d04c02db13"
+                  alt="Humberto Henríquez"
+                  width="1122"
+                  height="1402"
+                  fetchpriority="high"
+                  decoding="async"
+                />
+                <p class="status">
+                  <span class="dot" aria-hidden="true"></span>
+                  <span class="status-text"
+                    >Disponible para proyectos y consultoría vía Optimatiza</span
+                  >
+                  <span class="meta"
+                    >Dedicación e inicio: a acordar según el alcance</span
+                  >
+                </p>
+              </div>
               <figcaption>
                 <div>
                   <strong>Humberto Henríquez</strong
                   ><span>Fundador y CEO de Optimatiza</span>
                 </div>
-                <a class="portrait-link" href="/perfil/#formacion">Ver formación</a>
+                <a class="link" href="/perfil/#formacion">Ver formación</a>
               </figcaption>
             </figure>
-          </div>
-          <div class="hero-foot" id="stats">
-            <p>
-              Ingeniero en Sistemas · Maestría en Ciencia de Datos · Maestría en Inteligencia de Negocios · Partner de Colmenero Consulting.
-            </p>
-            <div class="hero-foot-list">
-              <div>
-                <span>Aplicaciones e integraciones</span
-                ><small>Power Platform y desarrollo web</small>
+            <div class="capabilities" id="stats">
+              <div class="capability">
+                <p class="capability-name">Aplicaciones e integraciones</p>
+                <p class="capability-note">Power Platform y desarrollo web</p>
               </div>
-              <div>
-                <span>Datos y automatización</span
-                ><small>BI, flujos y agentes de IA</small>
+              <div class="capability">
+                <p class="capability-name">Datos y automatización</p>
+                <p class="capability-note">BI, flujos y agentes de IA</p>
               </div>
             </div>
           </div>
         </div>
       </section>
-      <section class="section" id="sistemas" aria-labelledby="projects-title">
-        <div class="container">
-          <div class="section-heading">
-            <div>
-              <span class="section-label">Proyectos seleccionados</span>
-              <h2 id="projects-title">
-                El criterio se ve en lo que construyes.
-              </h2>
-            </div>
-            <p>
+      <section class="section projects" id="sistemas" aria-labelledby="projects-title">
+        <div class="shell">
+          <div class="section-head">
+            <p class="section-name">Proyectos seleccionados</p>
+            <h2 id="projects-title">El criterio se ve en lo que construyes.</h2>
+            <p class="section-note">
               Tres problemas de operación y datos, explicados con demostraciones
               que puedes explorar. Cada caso indica el alcance de la evidencia
               disponible.
             </p>
           </div>
-          <article class="case-feature">
-            <figure class="case-picture">
-              <img
-                src="/img/capturas/proyecto-dashboard-ejecutivo-800.webp"
-                srcset="
-                  /img/capturas/proyecto-dashboard-ejecutivo-800.webp  800w,
-                  /img/capturas/proyecto-dashboard-ejecutivo.webp     1600w
-                "
-                sizes="(max-width: 650px) calc(100vw - 70px), (max-width: 900px) calc(100vw - 96px), 600px"
-                alt="Captura de RELOJ: consolidación de datos en un escenario sintético."
-                width="1600"
-                height="1000"
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption>
-                Captura de la demostración. Datos sintéticos.
-              </figcaption>
-            </figure>
-            <div class="case-content">
-              <span class="case-status">Demostración con datos sintéticos</span>
-              <h3>Consolidación de datos</h3>
+          <div class="bento projects-grid">
+            <article class="cell project project-lead" aria-labelledby="project-reloj">
+              <p class="project-tags">
+                <span class="badge badge-synthetic"
+                  ><svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="/ui/icons.svg?v=1985dcea9d46#i-flask"></use></svg
+                  >Demostración con datos sintéticos</span
+                >
+              </p>
+              <p class="project-id">
+                <span class="badge badge-code">RELOJ</span>
+                <span class="project-tagline">Cuatro fuentes, un cierre</span>
+              </p>
+              <h3 id="project-reloj">Consolidación de datos</h3>
               <p>
                 RELOJ muestra un cierre con validaciones, fuentes
                 desactualizadas e incidencias, en un escenario sintético.
               </p>
-              <dl class="case-detail">
+              <div class="scn" data-run-once>
+                <fieldset class="scn-tabs">
+                  <legend class="visually-hidden">Escenario de RELOJ</legend>
+                  <label class="scn-tab"
+                    ><input type="radio" name="scn-reloj" value="current" /><span
+                      >Cierre con todas las fuentes</span
+                    ></label
+                  >
+                  <label class="scn-tab"
+                    ><input type="radio" name="scn-reloj" value="blocked" checked /><span
+                      >Una fuente no responde</span
+                    ></label
+                  >
+                  <label class="scn-tab"
+                    ><input type="radio" name="scn-reloj" value="recovery" /><span
+                      >Recuperación de una fuente</span
+                    ></label
+                  >
+                </fieldset>
+                <figure class="scn-pane" data-scn="current">
+                  <p class="scn-bar meta">
+                    <span>Cierre por región</span><span>Datos de ejemplo</span>
+                  </p>
+                  <div class="scn-body">
+                    <ul class="scn-in">
+                      <li><span>SQL Server</span><span class="state is-ok">Al día</span></li>
+                      <li><span>SharePoint</span><span class="state is-ok">Al día</span></li>
+                      <li><span>API</span><span class="state is-ok">Al día</span></li>
+                      <li><span>Excel</span><span class="state is-ok">Al día</span></li>
+                    </ul>
+                    <ol class="scn-steps" role="list">
+                      <li>
+                        <span class="step-name">Recoge cuatro fuentes</span>
+                        <span class="meta">Power Automate</span>
+                        <span class="state is-go">Fuentes recibidas</span>
+                      </li>
+                      <li>
+                        <span class="step-name">Une los registros</span>
+                        <span class="meta">Python · SQL Server</span>
+                        <span class="state is-go">Estructura unificada</span>
+                      </li>
+                      <li>
+                        <span class="step-name">Elimina el duplicado</span>
+                        <span class="meta">SQL Server</span>
+                        <span class="state is-go">Duplicado retirado</span>
+                      </li>
+                      <li>
+                        <span class="step-name">Comprueba la calidad</span>
+                        <span class="meta">Python</span>
+                        <span class="state is-ok">Validación superada</span>
+                      </li>
+                      <li>
+                        <span class="step-name">Actualiza el tablero</span>
+                        <span class="meta">Power BI</span>
+                        <span class="state is-ok">Publicado en el ejemplo</span>
+                      </li>
+                    </ol>
+                  </div>
+                  <figcaption>
+                    Cuatro fuentes, un total comprobable y el duplicado retirado.
+                  </figcaption>
+                </figure>
+                <figure class="scn-pane" data-scn="blocked" data-default>
+                  <p class="scn-bar meta">
+                    <span>Cierre por región</span><span>Datos de ejemplo</span>
+                  </p>
+                  <div class="scn-body">
+                    <ul class="scn-in">
+                      <li><span>SQL Server</span><span class="state is-ok">Al día</span></li>
+                      <li><span>SharePoint</span><span class="state is-ok">Al día</span></li>
+                      <li><span>API</span><span class="state is-stop">Sin respuesta</span></li>
+                      <li><span>Excel</span><span class="state is-ok">Al día</span></li>
+                    </ul>
+                    <ol class="scn-steps" role="list">
+                      <li>
+                        <span class="step-name">Recoge las fuentes</span>
+                        <span class="meta">Power Automate</span>
+                        <span class="state is-wait">Fuente pendiente</span>
+                      </li>
+                      <li>
+                        <span class="step-name">Comprueba la integridad</span>
+                        <span class="meta">Python</span>
+                        <span class="state is-wait">Cierre incompleto</span>
+                      </li>
+                      <li>
+                        <span class="step-name">Detiene la publicación</span>
+                        <span class="meta">Power BI</span>
+                        <span class="state is-stop">Detenido</span>
+                      </li>
+                    </ol>
+                  </div>
+                  <figcaption>
+                    El cierre se detiene para evitar publicar información
+                    incompleta.
+                  </figcaption>
+                </figure>
+                <figure class="scn-pane" data-scn="recovery">
+                  <p class="scn-bar meta">
+                    <span>Cierre por región</span><span>Datos de ejemplo</span>
+                  </p>
+                  <div class="scn-body">
+                    <ul class="scn-in">
+                      <li><span>SQL Server</span><span class="state is-ok">Al día</span></li>
+                      <li><span>SharePoint</span><span class="state is-ok">Al día</span></li>
+                      <li><span>API</span><span class="state is-ok">Al día</span></li>
+                      <li><span>Excel</span><span class="state is-ok">Al día</span></li>
+                    </ul>
+                    <ol class="scn-steps" role="list">
+                      <li>
+                        <span class="step-name">Detecta la fuente caída</span>
+                        <span class="meta">Power Automate</span>
+                        <span class="state is-stop">Detenido</span>
+                      </li>
+                      <li>
+                        <span class="step-name">Reintenta la consulta</span>
+                        <span class="meta">API</span>
+                        <span class="state is-ok">Fuente recuperada</span>
+                      </li>
+                      <li>
+                        <span class="step-name">Vuelve a consolidar</span>
+                        <span class="meta">Python · SQL Server</span>
+                        <span class="state is-go">Conjunto completo</span>
+                      </li>
+                      <li>
+                        <span class="step-name">Valida y publica</span>
+                        <span class="meta">Power BI</span>
+                        <span class="state is-ok">Publicado en el ejemplo</span>
+                      </li>
+                    </ol>
+                  </div>
+                  <figcaption>
+                    Cuatro fuentes, un total comprobable y el duplicado retirado.
+                  </figcaption>
+                </figure>
+                <p class="scn-note">
+                  Diagrama ilustrativo de la demostración. Datos sintéticos.
+                </p>
+              </div>
+              <dl class="project-examine">
                 <dt>Qué puedes examinar</dt>
                 <dd>
                   Cómo se señala la calidad de una fuente y qué ocurre cuando la
                   información no está lista para el cierre.
                 </dd>
               </dl>
-              <a class="text-link" href="/proyectos/consolidacion-datos/"
-                >Ver el caso técnico</a
-              >
+              <a class="btn btn-primary" href="/proyectos/consolidacion-datos/"
+                >Ver el caso técnico
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="/ui/icons.svg?v=1985dcea9d46#i-arrow-right"></use></svg
+              ></a>
+            </article>
+            <article class="cell project" aria-labelledby="project-pulso">
+              <p class="project-tags">
+                <span class="badge badge-synthetic"
+                  ><svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="/ui/icons.svg?v=1985dcea9d46#i-flask"></use></svg
+                  >Demostración con datos sintéticos</span
+                >
+              </p>
+              <p class="project-id">
+                <span class="badge badge-code">PULSO</span>
+                <span class="project-tagline">Un flujo se recupera de un fallo</span>
+              </p>
+              <h3 id="project-pulso">Supervisión de automatizaciones</h3>
+              <p>
+                PULSO permite explorar la supervisión de ejecuciones mediante una
+                demostración con datos sintéticos.
+              </p>
+              <div class="scn" data-run-once>
+                <p class="scn-single">Recuperar el informe diario</p>
+                <figure class="scn-pane" data-default>
+                  <p class="scn-bar meta">
+                    <span>Supervisión de flujos</span><span>Datos de ejemplo</span>
+                  </p>
+                  <div class="scn-body">
+                    <ul class="scn-in">
+                      <li>
+                        <span>Informe diario</span><span class="state is-go">Preparado</span>
+                      </li>
+                    </ul>
+                    <ol class="scn-steps" role="list">
+                      <li>
+                        <span class="step-name">Inicia el flujo</span>
+                        <span class="meta">Power Automate</span>
+                        <span class="state is-go">En ejecución</span>
+                      </li>
+                      <li>
+                        <span class="step-name">Detecta la incidencia</span>
+                        <span class="meta">Azure</span>
+                        <span class="state is-stop">Servicio sin respuesta</span>
+                      </li>
+                      <li>
+                        <span class="step-name">Reintenta la operación</span>
+                        <span class="meta">Power Automate</span>
+                        <span class="state is-ok">Conexión recuperada</span>
+                      </li>
+                      <li>
+                        <span class="step-name">Cierra y documenta</span>
+                        <span class="meta">Python · Azure</span>
+                        <span class="state is-ok">Completado</span>
+                      </li>
+                    </ol>
+                  </div>
+                  <figcaption>
+                    El flujo termina y conserva el registro del fallo y del
+                    reintento.
+                  </figcaption>
+                </figure>
+                <p class="scn-note">
+                  Diagrama ilustrativo de la demostración. Datos sintéticos.
+                </p>
+              </div>
+              <dl class="project-examine">
+                <dt>Qué puedes examinar</dt>
+                <dd>
+                  Estados de ejecución, incidencias y seguimiento de una flota de
+                  robots simulada.
+                </dd>
+              </dl>
+              <a class="btn btn-ghost" href="/laboratorio/#pulso"
+                >Explorar PULSO
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="/ui/icons.svg?v=1985dcea9d46#i-arrow-right"></use></svg
+              ></a>
+            </article>
+            <article class="cell project" aria-labelledby="project-canal">
+              <p class="project-tags">
+                <span class="badge badge-synthetic"
+                  ><svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="/ui/icons.svg?v=1985dcea9d46#i-flask"></use></svg
+                  >Demostración con datos sintéticos</span
+                >
+              </p>
+              <p class="project-id">
+                <span class="badge badge-code">CANAL</span>
+                <span class="project-tagline">Respuestas con datos y permisos</span>
+              </p>
+              <h3 id="project-canal">Consulta de datos</h3>
+              <p>
+                CANAL permite explorar respuestas calculadas sobre tablas
+                sintéticas y consultar la evidencia de cada respuesta.
+              </p>
+              <div class="scn" data-run-once>
+                <fieldset class="scn-tabs">
+                  <legend class="visually-hidden">Escenario de CANAL</legend>
+                  <label class="scn-tab"
+                    ><input type="radio" name="scn-canal" value="sales" checked /><span
+                      >Consulta de ventas</span
+                    ></label
+                  >
+                  <label class="scn-tab"
+                    ><input type="radio" name="scn-canal" value="restricted" /><span
+                      >Consulta fuera del permiso</span
+                    ></label
+                  >
+                </fieldset>
+                <figure class="scn-pane" data-scn="sales" data-default>
+                  <p class="scn-bar meta">
+                    <span>Asistente de datos</span><span>Datos de ejemplo</span>
+                  </p>
+                  <div class="scn-body">
+                    <ul class="scn-in">
+                      <li class="scn-quote"><q>¿Cuánto vendimos por país?</q></li>
+                      <li>
+                        <span>Rol del ejemplo</span><span class="state is-go">Dirección</span>
+                      </li>
+                    </ul>
+                    <ol class="scn-steps" role="list">
+                      <li>
+                        <span class="step-name">Recibe una pregunta</span>
+                        <span class="meta">Copilot Studio</span>
+                        <span class="state is-go">Consulta recibida</span>
+                      </li>
+                      <li>
+                        <span class="step-name">Comprueba el permiso</span>
+                        <span class="meta">Dataverse</span>
+                        <span class="state is-ok">Acceso permitido</span>
+                      </li>
+                      <li>
+                        <span class="step-name">Consulta la fuente</span>
+                        <span class="meta">Dataverse</span>
+                        <span class="state is-go">Datos encontrados</span>
+                      </li>
+                      <li>
+                        <span class="step-name">Responde con evidencia</span>
+                        <span class="meta">Copilot Studio</span>
+                        <span class="state is-ok">Respuesta del ejemplo</span>
+                      </li>
+                    </ol>
+                  </div>
+                  <figcaption>
+                    La respuesta del ejemplo muestra el total y los datos que lo
+                    sostienen.
+                  </figcaption>
+                </figure>
+                <figure class="scn-pane" data-scn="restricted">
+                  <p class="scn-bar meta">
+                    <span>Consulta con permisos</span><span>Datos de ejemplo</span>
+                  </p>
+                  <div class="scn-body">
+                    <ul class="scn-in">
+                      <li class="scn-quote"><q>Muéstrame las ventas.</q></li>
+                      <li>
+                        <span>Rol</span><span class="state is-go">Operaciones</span>
+                      </li>
+                    </ul>
+                    <ol class="scn-steps" role="list">
+                      <li>
+                        <span class="step-name">Recibe una consulta de ventas</span>
+                        <span class="meta">Copilot Studio</span>
+                        <span class="state is-wait">Comprobando alcance</span>
+                      </li>
+                      <li>
+                        <span class="step-name">Protege el alcance del rol</span>
+                        <span class="meta">Dataverse</span>
+                        <span class="state is-stop">Consulta no permitida</span>
+                      </li>
+                      <li>
+                        <span class="step-name">Consulta un dato permitido</span>
+                        <span class="meta">Copilot Studio · Dataverse</span>
+                        <span class="state is-ok">Consulta permitida</span>
+                      </li>
+                    </ol>
+                  </div>
+                  <figcaption>
+                    El rol de Operaciones ve sus solicitudes; no recibe datos de
+                    ventas.
+                  </figcaption>
+                </figure>
+                <p class="scn-note">
+                  Diagrama ilustrativo de la demostración. Datos sintéticos. Las
+                  respuestas están guionizadas. No se llama a un modelo de IA.
+                </p>
+              </div>
+              <dl class="project-examine">
+                <dt>Qué puedes examinar</dt>
+                <dd>
+                  La relación entre una consulta, los datos utilizados y la
+                  respuesta que devuelve el sistema.
+                </dd>
+              </dl>
+              <a class="btn btn-ghost" href="/laboratorio/#canal"
+                >Explorar CANAL
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="/ui/icons.svg?v=1985dcea9d46#i-arrow-right"></use></svg
+              ></a>
+            </article>
+            <div class="cell projects-note">
+              <p>
+                Las demostraciones permiten revisar el diseño; no acreditan
+                resultados comerciales de clientes.
+              </p>
+              <a class="link" href="/perfil/#proyectos"
+                >Más proyectos y evidencia
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="/ui/icons.svg?v=1985dcea9d46#i-arrow-right"></use></svg
+              ></a>
             </div>
-          </article>
-          <div class="case-grid">
-            <article class="case-small">
-              <img
-                src="/img/capturas/proyecto-rpa-supervision-800.webp"
-                srcset="
-                  /img/capturas/proyecto-rpa-supervision-800.webp  800w,
-                  /img/capturas/proyecto-rpa-supervision.webp     1600w
-                "
-                sizes="(max-width: 650px) calc(100vw - 40px), 584px"
-                alt="Captura de PULSO: supervisión de automatizaciones con datos sintéticos."
-                width="1600"
-                height="1000"
-                loading="lazy"
-                decoding="async"
-              />
-              <div>
-                <span class="case-status"
-                  >Demostración con datos sintéticos</span
-                >
-                <h3>Supervisión de automatizaciones</h3>
-                <p>
-                  PULSO permite explorar la supervisión de ejecuciones mediante
-                  una demostración con datos sintéticos.
-                </p>
-                <dl class="case-detail">
-                  <dt>Qué puedes examinar</dt>
-                  <dd>
-                    Estados de ejecución, incidencias y seguimiento de una flota
-                    de robots simulada.
-                  </dd>
-                </dl>
-                <a class="text-link" href="/laboratorio/#pulso"
-                  >Explorar PULSO</a
-                >
-              </div>
-            </article>
-            <article class="case-small">
-              <img
-                src="/img/capturas/proyecto-asistente-tecnico-800.webp"
-                srcset="
-                  /img/capturas/proyecto-asistente-tecnico-800.webp  800w,
-                  /img/capturas/proyecto-asistente-tecnico.webp     1600w
-                "
-                sizes="(max-width: 650px) calc(100vw - 40px), 584px"
-                alt="Captura de CANAL: consultas sobre tablas sintéticas."
-                width="1600"
-                height="1000"
-                loading="lazy"
-                decoding="async"
-              />
-              <div>
-                <span class="case-status"
-                  >Demostración con datos sintéticos</span
-                >
-                <h3>Consulta de datos</h3>
-                <p>
-                  CANAL permite explorar respuestas calculadas sobre tablas
-                  sintéticas y consultar la evidencia de cada respuesta.
-                </p>
-                <dl class="case-detail">
-                  <dt>Qué puedes examinar</dt>
-                  <dd>
-                    La relación entre una consulta, los datos utilizados y la
-                    respuesta que devuelve el sistema.
-                  </dd>
-                </dl>
-                <a class="text-link" href="/laboratorio/#canal"
-                  >Explorar CANAL</a
-                >
-              </div>
-            </article>
-          </div>
-          <div class="cases-after">
-            <p>
-              Las demostraciones permiten revisar el diseño; no acreditan
-              resultados comerciales de clientes.
-            </p>
-            <a class="text-link" href="/perfil/#proyectos"
-              >Más proyectos y evidencia</a
-            >
           </div>
         </div>
       </section>
-      <section
-        class="section approach"
-        id="enfoque"
-        aria-labelledby="approach-title"
-      >
-        <div class="container">
-          <div class="approach-grid">
-            <div class="approach-intro">
-              <span class="section-label">Enfoque profesional</span>
-              <h2 id="approach-title">Primero, entender la operación.</h2>
+      <section class="section approach" id="enfoque" aria-labelledby="approach-title">
+        <div class="shell">
+          <div class="section-head">
+            <p class="section-name">Enfoque profesional</p>
+            <h2 id="approach-title">Primero, entender la operación.</h2>
+            <div class="section-note approach-note">
               <p>
                 Una solución empieza por las personas que la utilizan, las
                 decisiones que necesitan tomar y la información que tienen
                 disponible. A partir de ahí, definimos el alcance y las
                 decisiones técnicas.
               </p>
-              <a
-                class="text-link"
-                href="/publicaciones/agentes-ia-con-supervision/"
-                >Leer mi enfoque sobre agentes de IA</a
-              >
+              <a class="link" href="/publicaciones/agentes-ia-con-supervision/"
+                >Leer mi enfoque sobre agentes de IA
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="/ui/icons.svg?v=1985dcea9d46#i-arrow-right"></use></svg
+              ></a>
             </div>
-            <ol class="approach-list">
-              <li>
-                <h3>Entender y delimitar</h3>
-                <p>
-                  Acordar el proceso, las responsabilidades y qué debe ocurrir
-                  cuando una integración falla.
-                </p>
-              </li>
-              <li>
-                <h3>Diseñar y construir</h3>
-                <p>
-                  Elegir la plataforma, conectar los sistemas y validar la
-                  solución con el equipo que la utilizará.
-                </p>
-              </li>
-              <li>
-                <h3>Operar y evolucionar</h3>
-                <p>
-                  Definir documentación, seguimiento y mantenimiento para que el
-                  trabajo tenga continuidad.
-                </p>
-              </li>
-            </ol>
           </div>
-          <div class="expertise">
-            <article>
+          <ol class="cell flow" role="list" data-run-once>
+            <li class="flow-step">
+              <span class="flow-node" aria-hidden="true">01</span>
+              <h3>Entender y delimitar</h3>
+              <p>
+                Acordar el proceso, las responsabilidades y qué debe ocurrir
+                cuando una integración falla.
+              </p>
+            </li>
+            <li class="flow-step">
+              <span class="flow-node" aria-hidden="true">02</span>
+              <h3>Diseñar y construir</h3>
+              <p>
+                Elegir la plataforma, conectar los sistemas y validar la
+                solución con el equipo que la utilizará.
+              </p>
+            </li>
+            <li class="flow-step">
+              <span class="flow-node" aria-hidden="true">03</span>
+              <h3>Operar y evolucionar</h3>
+              <p>
+                Definir documentación, seguimiento y mantenimiento para que el
+                trabajo tenga continuidad.
+              </p>
+            </li>
+          </ol>
+          <div class="bento expertise">
+            <article class="cell">
               <h3>Aplicaciones empresariales</h3>
               <p>
                 Power Apps, Dataverse, React y Next.js. Interfaces e
                 integraciones alrededor del proceso.
               </p>
             </article>
-            <article>
+            <article class="cell">
               <h3>Datos para decidir</h3>
               <p>
                 Power BI, SQL y Python. Preparación, consolidación y
                 visualización de información.
               </p>
             </article>
-            <article>
+            <article class="cell">
               <h3>Automatización e IA aplicada</h3>
               <p>
                 Power Automate, RPA y Copilot Studio. Flujos y agentes con
@@ -626,20 +934,12 @@
           </div>
         </div>
       </section>
-      <section
-        class="section technology-section"
-        id="arsenal"
-        aria-labelledby="technology-title"
-      >
-        <div class="container">
-          <div class="section-heading technology-heading">
-            <div>
-              <span class="section-label">Tecnologías</span>
-              <h2 id="technology-title">
-                Las tecnologías con las que construyo.
-              </h2>
-            </div>
-            <div class="motion-dock" hidden>
+      <section class="section" id="arsenal" aria-labelledby="technology-title">
+        <div class="shell">
+          <div class="section-head">
+            <p class="section-name">Tecnologías</p>
+            <h2 id="technology-title">Las tecnologías con las que construyo.</h2>
+            <div class="section-note motion-dock" hidden>
               <button
                 type="button"
                 id="motionToggle"
@@ -650,644 +950,584 @@
               </button>
             </div>
           </div>
-          <!-- Featured: Power Automate -->
-          <article class="tool-featured is-pa rv in">
-            <div class="tf-icon" aria-hidden="true">
-              <svg viewBox="0 0 48 48">
-                <path
-                  class="tf-ch tf-ch1"
-                  d="M4 8h13l14 16-14 16H4l14-16L4 8z"
-                  fill="#0F6CBD"
-                />
-                <path
-                  class="tf-ch tf-ch2"
-                  d="M17 8h11l14 16-14 16H17l14-16L17 8z"
-                  fill="#2B88D8"
-                  opacity=".85"
-                />
-                <path
-                  class="tf-ch tf-ch3"
-                  d="M30 8h6l8 9v14l-8 9h-6l14-16L30 8z"
-                  fill="#38BDF8"
-                  opacity=".9"
-                />
-              </svg>
+          <div class="stack" id="stackMap">
+            <div class="stack-bar">
+              <fieldset class="stack-filter">
+                <legend class="visually-hidden">Filtrar tecnologías por capa</legend>
+                <label class="pill"
+                  ><input type="radio" name="stack-layer" value="all" checked /><span
+                    >Todas</span
+                  ></label
+                >
+                <label class="pill"
+                  ><input type="radio" name="stack-layer" value="automation" /><span
+                    >Automatización y Power Platform</span
+                  ></label
+                >
+                <label class="pill"
+                  ><input type="radio" name="stack-layer" value="data" /><span
+                    >Datos e IA</span
+                  ></label
+                >
+                <label class="pill"
+                  ><input type="radio" name="stack-layer" value="web" /><span
+                    >Desarrollo web y cloud</span
+                  ></label
+                >
+              </fieldset>
+              <p
+                class="meta stack-status"
+                id="stackStatus"
+                role="status"
+                data-template="Mostrando {shown} de {total} tecnologías"
+              ></p>
             </div>
-            <div class="tf-body">
-              <span class="tf-tag mono"
-                >HERRAMIENTA PRINCIPAL · CLOUD + DESKTOP RPA</span
-              >
-              <h3>Power Automate</h3>
-              <p>
-                Diseño de flujos para aprobaciones, notificaciones, movimiento
-                de datos y operación de robots de escritorio.
-              </p>
-            </div>
-            <div class="tf-cert mono">
-              <span>FLUJOS CLOUD<br />Y RPA DE ESCRITORIO</span>
-            </div>
-          </article>
-
-          <!-- Grid de herramientas -->
-          <div class="tool-grid rv in">
-            <div class="tool">
-              <span class="tool-ic" aria-hidden="true"
-                ><svg viewBox="0 0 48 48">
-                  <path
-                    d="M20 6L4 24l16 18 6.5-7.3L36 24 26.5 13.3 20 6z"
-                    fill="#A33E92"
-                  />
-                  <path
-                    d="M31 14l-9 10 9 10 13-10-13-10z"
-                    fill="#D59DDB"
-                    opacity=".85"
-                  /></svg></span
-              ><span class="tool-n">Power Apps</span
-              ><span class="tool-t mono">APPS INTERNAS</span>
-            </div>
-            <div class="tool">
-              <span class="tool-ic" aria-hidden="true"
-                ><svg viewBox="0 0 48 48">
-                  <rect x="6" y="26" width="9" height="16" fill="#F2C811" />
-                  <rect
-                    x="19"
-                    y="16"
-                    width="9"
-                    height="26"
-                    fill="#F2C811"
-                    opacity=".8"
-                  />
-                  <rect
-                    x="32"
-                    y="6"
-                    width="9"
-                    height="36"
-                    fill="#F2C811"
-                    opacity=".6"
-                  /></svg></span
-              ><span class="tool-n">Power BI</span
-              ><span class="tool-t mono">DASHBOARDS</span>
-            </div>
-            <div class="tool">
-              <span class="tool-ic" aria-hidden="true"
-                ><svg viewBox="0 0 48 48">
-                  <circle
-                    cx="24"
-                    cy="24"
-                    r="18"
-                    fill="none"
-                    stroke="#1A9BA1"
-                    stroke-width="4"
-                  />
-                  <circle cx="24" cy="24" r="8" fill="#1A9BA1" /></svg></span
-              ><span class="tool-n">SharePoint</span
-              ><span class="tool-t mono">M365</span>
-            </div>
-            <div class="tool">
-              <span class="tool-ic" aria-hidden="true"
-                ><svg viewBox="0 0 48 48">
-                  <path
-                    d="M5 37l12-12 8 6 14-16"
-                    fill="none"
-                    stroke="#2962FF"
-                    stroke-width="3.6"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                  <path
-                    d="M39 25V15H29"
-                    fill="none"
-                    stroke="#2962FF"
-                    stroke-width="3.6"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                  <path
-                    d="M5 43h38"
-                    stroke="#2962FF"
-                    stroke-width="2.4"
-                    opacity=".35"
-                    stroke-linecap="round"
-                  /></svg></span
-              ><span class="tool-n">TradingView</span
-              ><span class="tool-t mono">PINE SCRIPT</span>
-            </div>
-            <div class="tool">
-              <span class="tool-ic" aria-hidden="true"
-                ><svg viewBox="0 0 48 48">
-                  <path
-                    d="M24 4l5 15h15l-12 9 5 16-13-10-13 10 5-16L4 19h15z"
-                    fill="none"
-                    stroke="#38BDF8"
-                    stroke-width="2.5"
-                  /></svg></span
-              ><span class="tool-n">Copilot Studio</span
-              ><span class="tool-t mono">AGENTES</span>
-            </div>
-            <div class="tool">
-              <span class="tool-ic" aria-hidden="true"
-                ><svg viewBox="0 0 48 48">
-                  <path
-                    d="M24 5c-6 0-9 3-9 7v5h9v2H10c-4 0-6 4-6 9s2 9 6 9h5v-6c0-4 3-7 8-7h9c4 0 7-3 7-7v-5c0-4-4-7-9-7h-6z"
-                    fill="#3776AB"
-                  />
-                  <path
-                    d="M24 43c6 0 9-3 9-7v-5h-9v-2h14c4 0 6-4 6-9s-2-9-6-9h-5v6c0 4-3 7-8 7h-9c-4 0-7 3-7 7v5c0 4 4 7 9 7h6z"
-                    fill="#FFD43B"
-                  /></svg></span
-              ><span class="tool-n">Python</span
-              ><span class="tool-t mono">DATA · IA</span>
-            </div>
-            <div class="tool">
-              <span class="tool-ic" aria-hidden="true"
-                ><svg viewBox="0 0 48 48">
-                  <rect width="48" height="48" rx="4" fill="#3178C6" />
-                  <text
-                    x="24"
-                    y="33"
-                    text-anchor="middle"
-                    font-family="monospace"
-                    font-weight="bold"
-                    font-size="20"
-                    fill="#fff"
-                  >
-                    TS
-                  </text>
-                </svg></span
-              ><span class="tool-n">TypeScript</span
-              ><span class="tool-t mono">WEB</span>
-            </div>
-            <div class="tool">
-              <span class="tool-ic" aria-hidden="true"
-                ><svg viewBox="0 0 48 48">
-                  <circle cx="24" cy="24" r="4" fill="#61DAFB" />
-                  <g fill="none" stroke="#61DAFB" stroke-width="2">
-                    <ellipse cx="24" cy="24" rx="20" ry="8" />
-                    <ellipse
-                      cx="24"
-                      cy="24"
-                      rx="20"
-                      ry="8"
-                      transform="rotate(60 24 24)"
-                    />
-                    <ellipse
-                      cx="24"
-                      cy="24"
-                      rx="20"
-                      ry="8"
-                      transform="rotate(120 24 24)"
-                    />
-                  </g></svg></span
-              ><span class="tool-n">React · Next.js</span
-              ><span class="tool-t mono">WEB</span>
-            </div>
-            <div class="tool">
-              <span class="tool-ic" aria-hidden="true"
-                ><svg viewBox="0 0 48 48">
-                  <ellipse cx="24" cy="10" rx="16" ry="6" fill="#A91D22" />
-                  <path
-                    d="M8 10v9c0 3.3 7.2 6 16 6s16-2.7 16-6v-9M8 19v9c0 3.3 7.2 6 16 6s16-2.7 16-6v-9M8 28v10c0 3.3 7.2 6 16 6s16-2.7 16-6V28"
-                    fill="none"
-                    stroke="#A91D22"
-                    stroke-width="3.4"
-                  /></svg></span
-              ><span class="tool-n">SQL Server</span
-              ><span class="tool-t mono">DB</span>
-            </div>
-            <div class="tool">
-              <span class="tool-ic" aria-hidden="true"
-                ><svg viewBox="0 0 48 48">
-                  <ellipse cx="24" cy="10" rx="16" ry="6" fill="#336791" />
-                  <path
-                    d="M8 10v28c0 3.3 7.2 6 16 6s16-2.7 16-6V10"
-                    fill="none"
-                    stroke="#336791"
-                    stroke-width="3.4"
-                  />
-                  <text
-                    x="24"
-                    y="34"
-                    text-anchor="middle"
-                    font-family="monospace"
-                    font-weight="bold"
-                    font-size="12"
-                    fill="#336791"
-                  >
-                    PG
-                  </text>
-                </svg></span
-              ><span class="tool-n">PostgreSQL</span
-              ><span class="tool-t mono">DB</span>
-            </div>
-            <div class="tool">
-              <span class="tool-ic" aria-hidden="true"
-                ><svg viewBox="0 0 48 48">
-                  <g fill="#2496ED">
-                    <rect x="6" y="22" width="7" height="7" />
-                    <rect x="15" y="22" width="7" height="7" />
-                    <rect x="24" y="22" width="7" height="7" />
-                    <rect x="15" y="13" width="7" height="7" />
-                    <rect x="24" y="13" width="7" height="7" />
-                    <rect x="24" y="4" width="7" height="7" />
-                    <path d="M2 32h40c-2 8-9 12-20 12S4 40 2 32z" />
-                  </g></svg></span
-              ><span class="tool-n">Docker</span
-              ><span class="tool-t mono">INFRA</span>
-            </div>
-            <div class="tool">
-              <span class="tool-ic" aria-hidden="true"
-                ><svg viewBox="0 0 48 48">
-                  <g fill="none" stroke="#EA4B71" stroke-width="3">
-                    <circle cx="9" cy="24" r="5" />
-                    <circle cx="30" cy="12" r="5" />
-                    <circle cx="30" cy="36" r="5" />
-                    <circle cx="43" cy="24" r="4" fill="#EA4B71" />
-                    <path d="M13 22l13-8M13 26l13 8M34 14l6 7M34 34l6-7" />
-                  </g></svg></span
-              ><span class="tool-n">n8n</span
-              ><span class="tool-t mono">WORKFLOWS</span>
-            </div>
-            <div class="tool">
-              <span class="tool-ic" aria-hidden="true"
-                ><svg viewBox="0 0 48 48">
-                  <path
-                    d="M24 4l4 12 12 4-12 4-4 12-4-12-12-4 12-4 4-12z"
-                    fill="#D97757"
-                  />
-                  <path
-                    d="M36 28l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5 2.5-7z"
-                    fill="#D97757"
-                    opacity=".7"
-                  /></svg></span
-              ><span class="tool-n">Claude · IA</span
-              ><span class="tool-t mono">AGENTES</span>
-            </div>
-            <div class="tool">
-              <span class="tool-ic" aria-hidden="true"
-                ><svg viewBox="0 0 48 48">
-                  <path
-                    d="M6 36L24 6l18 30H30l-6-10-6 10H6z"
-                    fill="#0078D4"
-                  /></svg></span
-              ><span class="tool-n">Azure</span
-              ><span class="tool-t mono">CLOUD</span>
-            </div>
-            <div class="tool">
-              <span class="tool-ic" aria-hidden="true"
-                ><svg viewBox="0 0 48 48">
-                  <circle
-                    cx="24"
-                    cy="24"
-                    r="19"
-                    fill="none"
-                    stroke="#2DA44E"
-                    stroke-width="4"
-                    stroke-dasharray="86 34"
-                    stroke-linecap="round"
-                  />
-                  <path
-                    d="M19 24l4 4 8-9"
-                    fill="none"
-                    stroke="#2DA44E"
-                    stroke-width="4"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  /></svg></span
-              ><span class="tool-n">GitHub Actions</span
-              ><span class="tool-t mono">CI/CD</span>
-            </div>
-            <div class="tool">
-              <span class="tool-ic" aria-hidden="true"
-                ><svg viewBox="0 0 48 48">
-                  <path
-                    d="M10 40V16l14-9 14 9v24h-9V25h-10v15h-9z"
-                    fill="none"
-                    stroke="#009688"
-                    stroke-width="3"
-                  /></svg></span
-              ><span class="tool-n">FastAPI</span
-              ><span class="tool-t mono">API</span>
-            </div>
-            <div class="tool">
-              <span class="tool-ic" aria-hidden="true"
-                ><svg viewBox="0 0 48 48">
-                  <circle cx="24" cy="24" r="20" fill="#F7931A" />
-                  <text
-                    x="24"
-                    y="33"
-                    text-anchor="middle"
-                    font-family="Arial, 'Segoe UI', sans-serif"
-                    font-weight="bold"
-                    font-size="26"
-                    fill="#fff"
-                  >
-                    &#8383;
-                  </text>
-                </svg></span
-              ><span class="tool-n">Bitcoin · Cripto</span
-              ><span class="tool-t mono">BLOCKCHAIN</span>
-            </div>
-            <div class="tool">
-              <span class="tool-ic" aria-hidden="true"
-                ><svg viewBox="0 0 48 48">
-                  <path
-                    d="M24 6c7 0 12 4 13 10 5 1 7 5 7 9 0 5-4 9-9 9H14c-6 0-10-4-10-9 0-5 3-8 7-9C12 10 17 6 24 6z"
-                    fill="none"
-                    stroke="#8B5CF6"
-                    stroke-width="3"
-                  />
-                  <circle cx="18" cy="25" r="2.4" fill="#8B5CF6" />
-                  <circle cx="30" cy="25" r="2.4" fill="#8B5CF6" /></svg></span
-              ><span class="tool-n">Gemini · OpenAI</span
-              ><span class="tool-t mono">LLMS</span>
-            </div>
-            <div class="tool">
-              <span class="tool-ic" aria-hidden="true"
-                ><svg viewBox="0 0 48 48">
-                  <g
-                    fill="none"
-                    stroke="#0EA5E9"
-                    stroke-width="3"
-                    stroke-linecap="round"
-                  >
-                    <path d="M10 14h12M26 14h12M10 24h28M10 34h12M26 34h12" />
-                    <circle cx="10" cy="14" r="3.4" fill="#0EA5E9" />
-                    <circle cx="38" cy="24" r="3.4" fill="#0EA5E9" />
-                    <circle cx="10" cy="34" r="3.4" fill="#0EA5E9" />
-                  </g></svg></span
-              ><span class="tool-n">LangChain · RAG</span
-              ><span class="tool-t mono">IA APLICADA</span>
-            </div>
-            <div class="tool">
-              <span class="tool-ic" aria-hidden="true"
-                ><svg viewBox="0 0 48 48">
-                  <path
-                    d="M24 4L6 12v10c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V12L24 4z"
-                    fill="none"
-                    stroke="#E0234E"
-                    stroke-width="3"
-                  />
-                  <circle cx="24" cy="22" r="6" fill="#E0234E" /></svg></span
-              ><span class="tool-n">NestJS · Node</span
-              ><span class="tool-t mono">BACKEND</span>
-            </div>
-            <div class="tool">
-              <span class="tool-ic" aria-hidden="true"
-                ><svg viewBox="0 0 48 48">
-                  <path
-                    d="M36 32H12c-4 0-8-3-8-8 0-4 3-7 7-8 1-6 6-10 12-10s11 4 12 10c4 1 7 4 7 8 0 5-4 8-8 8z"
-                    fill="#F6821F"
-                  />
-                  <path
-                    d="M14 38h20"
-                    stroke="#FAAE40"
-                    stroke-width="4"
-                    stroke-linecap="round"
-                  /></svg></span
-              ><span class="tool-n">Cloudflare</span
-              ><span class="tool-t mono">WORKERS · EDGE</span>
-            </div>
-            <div class="tool">
-              <span class="tool-ic" aria-hidden="true"
-                ><svg viewBox="0 0 48 48">
-                  <rect
-                    x="6"
-                    y="6"
-                    width="36"
-                    height="36"
-                    rx="6"
-                    fill="none"
-                    stroke="#107C41"
-                    stroke-width="3"
-                  />
-                  <path
-                    d="M14 24h20M24 14v20"
-                    stroke="#107C41"
-                    stroke-width="3"
-                    stroke-linecap="round"
-                  />
-                  <circle cx="24" cy="24" r="5" fill="#107C41" /></svg></span
-              ><span class="tool-n">Dataverse</span
-              ><span class="tool-t mono">POWER PLATFORM</span>
-            </div>
-            <div class="tool">
-              <span class="tool-ic" aria-hidden="true"
-                ><svg viewBox="0 0 48 48">
-                  <path
-                    d="M24 5C13.5 5 5 13 5 23c0 3.6 1.1 7 3 9.8L6 43l10.6-2.8c2.3 1.1 4.8 1.8 7.4 1.8 10.5 0 19-8 19-18S34.5 5 24 5z"
-                    fill="#25D366"
-                  />
-                  <path
-                    d="M17 16c-.6 1.6-.9 3.4.5 6.2 1.6 3.2 4.6 6 8.2 7.4 2.4.9 4.3.6 5.8-.2l-2.2-3.6-3 1c-2-1-3.8-2.7-5-4.7l1.8-2.7L20.6 15l-3.6 1z"
-                    fill="#fff"
-                  /></svg></span
-              ><span class="tool-n">WhatsApp API</span
-              ><span class="tool-t mono">BOTS</span>
+            <div class="cell layers">
+              <section class="layer" data-layer="automation" aria-labelledby="layer-automation">
+                <div class="layer-head">
+                  <h3 id="layer-automation">Automatización y Power Platform</h3>
+                </div>
+                <ul class="tech-grid">
+                  <li class="tech tech-lead">
+                    <svg
+                      class="tech-glyph"
+                      viewBox="0 0 48 48"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        class="pa-chevron"
+                        d="M4 8h13l14 16-14 16H4l14-16L4 8z"
+                        fill="#0F6CBD"
+                      />
+                      <path
+                        class="pa-chevron"
+                        d="M17 8h11l14 16-14 16H17l14-16L17 8z"
+                        fill="#2B88D8"
+                      />
+                      <path
+                        class="pa-chevron"
+                        d="M30 8h6l8 9v14l-8 9h-6l14-16L30 8z"
+                        fill="#38BDF8"
+                      />
+                    </svg>
+                    <p class="meta tech-tag">
+                      HERRAMIENTA PRINCIPAL · CLOUD + DESKTOP RPA
+                    </p>
+                    <h4 class="tech-name">Power Automate</h4>
+                    <p class="tech-note">
+                      Diseño de flujos para aprobaciones, notificaciones,
+                      movimiento de datos y operación de robots de escritorio.
+                    </p>
+                    <p class="meta tech-scope">FLUJOS CLOUD Y
+                      RPA DE ESCRITORIO
+                    </p>
+                  </li>
+                  <li class="tech">
+                    <svg class="tech-glyph" aria-hidden="true" focusable="false">
+                      <use href="/ui/icons.svg?v=1985dcea9d46#t-power-apps"></use>
+                    </svg>
+                    <p class="tech-name">Power Apps</p>
+                    <p class="tech-note">Aplicaciones de captura y aprobación.</p>
+                    <p class="meta tech-tag">APPS INTERNAS</p>
+                  </li>
+                  <li class="tech">
+                    <svg class="tech-glyph" aria-hidden="true" focusable="false">
+                      <use href="/ui/icons.svg?v=1985dcea9d46#t-dataverse"></use>
+                    </svg>
+                    <p class="tech-name">Dataverse</p>
+                    <p class="tech-note">
+                      Datos y lógica para aplicaciones empresariales.
+                    </p>
+                    <p class="meta tech-tag">POWER PLATFORM</p>
+                  </li>
+                  <li class="tech">
+                    <svg class="tech-glyph" aria-hidden="true" focusable="false">
+                      <use href="/ui/icons.svg?v=1985dcea9d46#t-sharepoint"></use>
+                    </svg>
+                    <p class="tech-name">SharePoint</p>
+                    <p class="tech-note">Colaboración y gestión documental.</p>
+                    <p class="meta tech-tag">M365</p>
+                  </li>
+                  <li class="tech">
+                    <svg class="tech-glyph" aria-hidden="true" focusable="false">
+                      <use href="/ui/icons.svg?v=1985dcea9d46#t-copilot-studio"></use>
+                    </svg>
+                    <p class="tech-name">Copilot Studio</p>
+                    <p class="tech-note">Diseño de agentes conversacionales.</p>
+                    <p class="meta tech-tag">AGENTES</p>
+                  </li>
+                  <li class="tech">
+                    <svg class="tech-glyph" aria-hidden="true" focusable="false">
+                      <use href="/ui/icons.svg?v=1985dcea9d46#t-n8n"></use>
+                    </svg>
+                    <p class="tech-name">n8n</p>
+                    <p class="tech-note">Flujos e integraciones entre sistemas.</p>
+                    <p class="meta tech-tag">WORKFLOWS</p>
+                  </li>
+                  <li class="tech">
+                    <svg class="tech-glyph" aria-hidden="true" focusable="false">
+                      <use href="/ui/icons.svg?v=1985dcea9d46#t-whatsapp-api"></use>
+                    </svg>
+                    <p class="tech-name">WhatsApp API</p>
+                    <p class="tech-note">Integraciones de mensajería.</p>
+                    <p class="meta tech-tag">BOTS</p>
+                  </li>
+                </ul>
+              </section>
+              <section class="layer" data-layer="data" aria-labelledby="layer-data">
+                <div class="layer-head">
+                  <h3 id="layer-data">Datos e IA</h3>
+                </div>
+                <ul class="tech-grid">
+                  <li class="tech">
+                    <svg class="tech-glyph" aria-hidden="true" focusable="false">
+                      <use href="/ui/icons.svg?v=1985dcea9d46#t-power-bi"></use>
+                    </svg>
+                    <p class="tech-name">Power BI</p>
+                    <p class="tech-note">
+                      Preparación, modelado y visualización de datos.
+                    </p>
+                    <p class="meta tech-tag">DASHBOARDS</p>
+                  </li>
+                  <li class="tech">
+                    <svg class="tech-glyph" aria-hidden="true" focusable="false">
+                      <use href="/ui/icons.svg?v=1985dcea9d46#t-python"></use>
+                    </svg>
+                    <p class="tech-name">Python</p>
+                    <p class="tech-note">Análisis de datos y automatización.</p>
+                    <p class="meta tech-tag">DATA · IA</p>
+                  </li>
+                  <li class="tech">
+                    <svg class="tech-glyph" aria-hidden="true" focusable="false">
+                      <use href="/ui/icons.svg?v=1985dcea9d46#t-sql-server"></use>
+                    </svg>
+                    <p class="tech-name">SQL Server</p>
+                    <p class="tech-note">
+                      Consultas y modelos de datos relacionales.
+                    </p>
+                    <p class="meta tech-tag">DB</p>
+                  </li>
+                  <li class="tech">
+                    <svg class="tech-glyph" aria-hidden="true" focusable="false">
+                      <use href="/ui/icons.svg?v=1985dcea9d46#t-postgresql"></use>
+                    </svg>
+                    <p class="tech-name">PostgreSQL</p>
+                    <p class="tech-note">Modelado y consulta de datos.</p>
+                    <p class="meta tech-tag">DB</p>
+                  </li>
+                  <li class="tech">
+                    <svg class="tech-glyph" aria-hidden="true" focusable="false">
+                      <use href="/ui/icons.svg?v=1985dcea9d46#t-claude"></use>
+                    </svg>
+                    <p class="tech-name">Claude · IA</p>
+                    <p class="tech-note">Modelos de lenguaje y automatización.</p>
+                    <p class="meta tech-tag">AGENTES</p>
+                  </li>
+                  <li class="tech">
+                    <svg class="tech-glyph" aria-hidden="true" focusable="false">
+                      <use href="/ui/icons.svg?v=1985dcea9d46#t-gemini-openai"></use>
+                    </svg>
+                    <p class="tech-name">Gemini · OpenAI</p>
+                    <p class="tech-note">Integración de modelos de lenguaje.</p>
+                    <p class="meta tech-tag">LLMS</p>
+                  </li>
+                  <li class="tech">
+                    <svg class="tech-glyph" aria-hidden="true" focusable="false">
+                      <use href="/ui/icons.svg?v=1985dcea9d46#t-langchain-rag"></use>
+                    </svg>
+                    <p class="tech-name">LangChain · RAG</p>
+                    <p class="tech-note">
+                      Recuperación de información para agentes.
+                    </p>
+                    <p class="meta tech-tag">IA APLICADA</p>
+                  </li>
+                  <li class="tech">
+                    <svg class="tech-glyph" aria-hidden="true" focusable="false">
+                      <use href="/ui/icons.svg?v=1985dcea9d46#t-tradingview"></use>
+                    </svg>
+                    <p class="tech-name">TradingView</p>
+                    <p class="tech-note">
+                      Indicadores y análisis con Pine Script.
+                    </p>
+                    <p class="meta tech-tag">PINE SCRIPT</p>
+                  </li>
+                  <li class="tech">
+                    <svg class="tech-glyph" aria-hidden="true" focusable="false">
+                      <use href="/ui/icons.svg?v=1985dcea9d46#t-bitcoin"></use>
+                    </svg>
+                    <p class="tech-name">Bitcoin · Cripto</p>
+                    <p class="tech-note">
+                      Educación y análisis de activos digitales.
+                    </p>
+                    <p class="meta tech-tag">BLOCKCHAIN</p>
+                  </li>
+                </ul>
+              </section>
+              <section class="layer" data-layer="web" aria-labelledby="layer-web">
+                <div class="layer-head">
+                  <h3 id="layer-web">Desarrollo web y cloud</h3>
+                </div>
+                <ul class="tech-grid">
+                  <li class="tech">
+                    <svg class="tech-glyph" aria-hidden="true" focusable="false">
+                      <use href="/ui/icons.svg?v=1985dcea9d46#t-react-nextjs"></use>
+                    </svg>
+                    <p class="tech-name">React · Next.js</p>
+                    <p class="tech-note">Interfaces y aplicaciones web.</p>
+                    <p class="meta tech-tag">WEB</p>
+                  </li>
+                  <li class="tech">
+                    <svg class="tech-glyph" aria-hidden="true" focusable="false">
+                      <use href="/ui/icons.svg?v=1985dcea9d46#t-typescript"></use>
+                    </svg>
+                    <p class="tech-name">TypeScript</p>
+                    <p class="tech-note">Desarrollo web con tipos estáticos.</p>
+                    <p class="meta tech-tag">WEB</p>
+                  </li>
+                  <li class="tech">
+                    <svg class="tech-glyph" aria-hidden="true" focusable="false">
+                      <use href="/ui/icons.svg?v=1985dcea9d46#t-nestjs-node"></use>
+                    </svg>
+                    <p class="tech-name">NestJS · Node</p>
+                    <p class="tech-note">APIs y aplicaciones con TypeScript.</p>
+                    <p class="meta tech-tag">BACKEND</p>
+                  </li>
+                  <li class="tech">
+                    <svg class="tech-glyph" aria-hidden="true" focusable="false">
+                      <use href="/ui/icons.svg?v=1985dcea9d46#t-fastapi"></use>
+                    </svg>
+                    <p class="tech-name">FastAPI</p>
+                    <p class="tech-note">APIs y servicios de datos con Python.</p>
+                    <p class="meta tech-tag">API</p>
+                  </li>
+                  <li class="tech">
+                    <svg class="tech-glyph" aria-hidden="true" focusable="false">
+                      <use href="/ui/icons.svg?v=1985dcea9d46#t-azure"></use>
+                    </svg>
+                    <p class="tech-name">Azure</p>
+                    <p class="tech-note">Servicios y aplicaciones en la nube.</p>
+                    <p class="meta tech-tag">CLOUD</p>
+                  </li>
+                  <li class="tech">
+                    <svg class="tech-glyph" aria-hidden="true" focusable="false">
+                      <use href="/ui/icons.svg?v=1985dcea9d46#t-cloudflare"></use>
+                    </svg>
+                    <p class="tech-name">Cloudflare</p>
+                    <p class="tech-note">Servicios web con Workers y Pages.</p>
+                    <p class="meta tech-tag">WORKERS · EDGE</p>
+                  </li>
+                  <li class="tech">
+                    <svg class="tech-glyph" aria-hidden="true" focusable="false">
+                      <use href="/ui/icons.svg?v=1985dcea9d46#t-docker"></use>
+                    </svg>
+                    <p class="tech-name">Docker</p>
+                    <p class="tech-note">
+                      Entornos y servicios en contenedores.
+                    </p>
+                    <p class="meta tech-tag">INFRA</p>
+                  </li>
+                  <li class="tech">
+                    <svg class="tech-glyph" aria-hidden="true" focusable="false">
+                      <use href="/ui/icons.svg?v=1985dcea9d46#t-github-actions"></use>
+                    </svg>
+                    <p class="tech-name">GitHub Actions</p>
+                    <p class="tech-note">
+                      Automatización de integración y entrega.
+                    </p>
+                    <p class="meta tech-tag">CI/CD</p>
+                  </li>
+                </ul>
+              </section>
             </div>
           </div>
         </div>
       </section>
       <section class="section" id="trayectoria" aria-labelledby="career-title">
-        <div class="container career-grid">
-          <div class="career-copy">
-            <span class="section-label">Trayectoria y formación</span>
+        <div class="shell">
+          <div class="section-head">
+            <p class="section-name">Trayectoria y formación</p>
             <h2 id="career-title">
               Una práctica que conecta tecnología y negocio.
             </h2>
-            <p>
+            <p class="section-note">
               Mi recorrido parte de infraestructura y soporte, y evoluciona
               hacia aplicaciones, datos y automatización empresarial. Esa base
               orienta cómo analizo dependencias y construyo soluciones.
             </p>
-            <ul class="timeline">
-              <li>
-                <strong>Infraestructura y soporte</strong>
-                <p>
-                  Redes, servidores y atención a usuarios: el contexto de una
-                  operación real.
-                </p>
-              </li>
-              <li>
-                <strong>Trabajo remoto con equipos</strong>
-                <p>
-                  Aplicaciones internas, automatización y Business Intelligence
-                  con equipos distribuidos.
-                </p>
-              </li>
-              <li>
-                <strong>Optimatiza y proyectos propios</strong>
-                <p>
-                  Servicios profesionales, desarrollo de soluciones y
-                  demostraciones técnicas.
-                </p>
-              </li>
-            </ul>
-            <div class="career-link">
-              <a class="text-link" href="/perfil/"
-                >Consultar el perfil completo</a
-              >
-            </div>
           </div>
-          <div class="education" id="credenciales">
-            <h3>Formación académica</h3>
-            <ul>
-              <li>
-                <strong>Maestría en Ciencia de Datos</strong
-                ><span>Universidad Europea del Atlántico, España · 2022–2026</span>
-              </li>
-              <li>
-                <strong>Maestría en Inteligencia de Negocios</strong
-                ><span>UNINI, México · 2020–2023</span>
-              </li>
-              <li>
-                <strong>Posgrado en Tecnología Blockchain</strong
-                ><span>UTEC, El Salvador · 2021–2022</span>
-              </li>
-              <li>
-                <strong>Ingeniería en Sistemas Computacionales</strong
-                ><span>UTEC, El Salvador · 2016–2020</span>
-              </li>
-            </ul>
-            <a class="text-link" href="/perfil/#formacion"
-              >Ver formación y documentación</a
-            >
+          <div class="bento">
+            <div class="career-path">
+              <ol class="path" role="list">
+                <li>
+                  <strong>Infraestructura y soporte</strong>
+                  <p>
+                    Redes, servidores y atención a usuarios: el contexto de una
+                    operación real.
+                  </p>
+                </li>
+                <li>
+                  <strong>Trabajo remoto con equipos</strong>
+                  <p>
+                    Aplicaciones internas, automatización y Business
+                    Intelligence con equipos distribuidos.
+                  </p>
+                </li>
+                <li>
+                  <strong>Optimatiza y proyectos propios</strong>
+                  <p>
+                    Servicios profesionales, desarrollo de soluciones y
+                    demostraciones técnicas.
+                  </p>
+                </li>
+              </ol>
+              <a class="link" href="/perfil/"
+                >Consultar el perfil completo
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="/ui/icons.svg?v=1985dcea9d46#i-arrow-right"></use></svg
+              ></a>
+            </div>
+            <div class="cell education" id="credenciales">
+              <h3>Formación académica</h3>
+              <ul class="degrees">
+                <li>
+                  <strong>Maestría en Ciencia de Datos</strong
+                  ><span
+                    >Universidad Europea del Atlántico, España <span class="when">· <span class="years">2022–2026</span></span></span
+                  >
+                </li>
+                <li>
+                  <strong>Maestría en Inteligencia de Negocios</strong
+                  ><span
+                    >UNINI, México <span class="when">· <span class="years">2020–2023</span></span></span
+                  >
+                </li>
+                <li>
+                  <strong>Posgrado en Tecnología Blockchain</strong
+                  ><span
+                    >UTEC, El Salvador <span class="when">· <span class="years">2021–2022</span></span></span
+                  >
+                </li>
+                <li>
+                  <strong>Ingeniería en Sistemas Computacionales</strong
+                  ><span
+                    >UTEC, El Salvador <span class="when">· <span class="years">2016–2020</span></span></span
+                  >
+                </li>
+              </ul>
+              <a class="link" href="/perfil/#formacion"
+                >Ver formación y documentación
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="/ui/icons.svg?v=1985dcea9d46#i-arrow-right"></use></svg
+              ></a>
+            </div>
           </div>
         </div>
       </section>
-      <section
-        class="founder-section"
-        id="optimatiza"
-        aria-labelledby="founder-title"
-      >
-        <div class="container">
-          <div class="founder-card">
-            <div class="founder-copy">
-              <p class="founder-kicker mono">
-                <span aria-hidden="true"></span> LA EMPRESA QUE FUNDÉ
-              </p>
+      <section class="section company" id="optimatiza" aria-labelledby="founder-title">
+        <div class="shell bento">
+          <div class="cell company-copy">
+            <p class="company-kicker">LA EMPRESA QUE FUNDÉ
+            </p>
+            <a
+              class="wordmark"
+              href="https://optimatiza.com/"
+              target="_blank"
+              rel="noopener"
+              aria-label="Visitar Optimatiza"
+              >Opti<span>matiza</span
+              ><svg class="icon" aria-hidden="true" focusable="false">
+                <use href="/ui/icons.svg?v=1985dcea9d46#i-arrow-up-right"></use></svg
+            ></a>
+            <h2 id="founder-title">Continuidad técnica para tu operación.</h2>
+            <p>
+              A través de Optimatiza acompaño a empresas y consultoras en sus
+              necesidades de Power Platform, datos y automatización. Desde un
+              proyecto concreto hasta una colaboración continua, con
+              prioridades compartidas y seguimiento del trabajo.
+            </p>
+            <ul class="chips" aria-label="Especialidades de Optimatiza">
+              <li>Power Platform</li>
+              <li>Automatización</li>
+              <li>Agentes de IA</li>
+            </ul>
+            <div class="company-actions">
               <a
-                class="founder-brand"
-                href="https://optimatiza.com/"
+                class="btn btn-primary"
+                href="https://optimatiza.com/acompanamiento-tecnologico/"
                 target="_blank"
                 rel="noopener"
-                aria-label="Visitar Optimatiza"
-                >Opti<span>matiza</span
-                ><span class="founder-brand-arrow" aria-hidden="true"
-                  >↗</span
-                ></a
+                >VER EL ACOMPAÑAMIENTO
+                <svg class="icon icon-out" aria-hidden="true" focusable="false">
+                  <use href="/ui/icons.svg?v=1985dcea9d46#i-arrow-up-right"></use></svg
+              ></a>
+              <a
+                class="link"
+                href="https://optimatiza.com/#demostracion"
+                target="_blank"
+                rel="noopener"
+                >Ver los flujos en acción
+                <svg class="icon icon-out" aria-hidden="true" focusable="false">
+                  <use href="/ui/icons.svg?v=1985dcea9d46#i-arrow-up-right"></use></svg
+              ></a>
+              <a class="link" href="#alianza-colmenero"
+                >La alianza con Colmenero Consulting</a
               >
-              <h2 id="founder-title">Continuidad técnica para tu operación.</h2>
+            </div>
+          </div>
+          <div class="cell company-film">
+            <figure class="film">
+              <video
+                id="founderVideo"
+                muted
+                loop
+                playsinline
+                preload="none"
+                width="1280"
+                height="720"
+                poster="/media/optimatiza/optima-automatizacion-hero-poster.webp"
+                aria-hidden="true"
+              >
+                <source
+                  data-src="/media/optimatiza/optima-automatizacion-hero.webm"
+                  type="video/webm"
+                />
+                <source
+                  data-src="/media/optimatiza/optima-automatizacion-hero.mp4"
+                  type="video/mp4"
+                />
+              </video>
+              <figcaption>
+                El robot de Optimatiza · Ilustración conceptual
+              </figcaption>
+            </figure>
+            <button
+              id="founderVideoToggle"
+              class="btn btn-ghost btn-compact film-toggle"
+              type="button"
+              aria-controls="founderVideo"
+              aria-label="Reproducir vídeo de Optimatiza"
+              hidden
+            >
+              <span aria-hidden="true">▷</span
+              ><span data-video-label>Reproducir vídeo</span>
+            </button>
+          </div>
+          <div class="cell company-services">
+            <div>
+              <h3>Servicios para empresas y consultoras.</h3>
               <p>
-                A través de Optimatiza acompaño a empresas y consultoras en sus
-                necesidades de Power Platform, datos y automatización. Desde un
-                proyecto concreto hasta una colaboración continua, con
-                prioridades compartidas y seguimiento del trabajo.
+                Cada servicio se gestiona mediante Optimatiza. Revisa el
+                alcance técnico y las opciones de implementación antes de
+                conversar sobre tu proyecto.
               </p>
-              <ul
-                class="founder-specialties"
-                aria-label="Especialidades de Optimatiza"
-              >
-                <li>Power Platform</li>
-                <li>Automatización</li>
-                <li>Agentes de IA</li>
-              </ul>
-              <div class="founder-actions">
+            </div>
+            <ul class="service-links">
+              <li>
+                <a href="https://optimatiza.com/power-platform/"
+                  >Arquitectura Power Platform
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="/ui/icons.svg?v=1985dcea9d46#i-arrow-up-right"></use></svg
+                ></a>
+              </li>
+              <li>
                 <a
-                  class="button button-primary"
-                  href="https://optimatiza.com/acompanamiento-tecnologico/"
-                  target="_blank"
-                  rel="noopener"
-                  >VER EL ACOMPAÑAMIENTO <span aria-hidden="true">↗</span></a
-                >
+                  href="https://optimatiza.com/aplicaciones-empresariales/#desarrollo-react-nextjs"
+                  >Aplicaciones React y Next.js
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="/ui/icons.svg?v=1985dcea9d46#i-arrow-up-right"></use></svg
+                ></a>
+              </li>
+              <li>
+                <a href="https://optimatiza.com/data-business-intelligence/"
+                  >Datos y Power BI
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="/ui/icons.svg?v=1985dcea9d46#i-arrow-up-right"></use></svg
+                ></a>
+              </li>
+              <li>
                 <a
-                  class="founder-demo"
-                  href="https://optimatiza.com/#demostracion"
-                  target="_blank"
-                  rel="noopener"
-                  >Ver los flujos en acción <span aria-hidden="true">→</span></a
-                >
-                <a class="founder-demo" href="#alianza-colmenero">La alianza con Colmenero Consulting</a>
-              </div>
-            </div>
-            <div class="founder-visual">
-              <figure class="founder-film">
-                <video
-                  id="founderVideo"
-                  muted
-                  loop
-                  playsinline
-                  preload="none"
-                  width="1280"
-                  height="720"
-                  poster="/media/optimatiza/optima-automatizacion-hero-poster.webp"
-                  aria-hidden="true"
-                >
-                  <source
-                    data-src="/media/optimatiza/optima-automatizacion-hero.webm"
-                    type="video/webm"
-                  />
-                  <source
-                    data-src="/media/optimatiza/optima-automatizacion-hero.mp4"
-                    type="video/mp4"
-                  />
-                </video>
-                <figcaption>
-                  El robot de Optimatiza · Ilustración conceptual
-                </figcaption>
-              </figure>
-              <div class="founder-film-footer">
-                <button
-                  id="founderVideoToggle"
-                  class="founder-video-toggle"
-                  type="button"
-                  aria-controls="founderVideo"
-                  aria-label="Reproducir vídeo de Optimatiza"
-                  hidden
-                >
-                  <span aria-hidden="true">▷</span
-                  ><span data-video-label>Reproducir vídeo</span>
-                </button>
-              </div>
-            </div>
+                  href="https://optimatiza.com/integracion-sistemas/#migracion-google-microsoft"
+                  >Integración y transición a Microsoft 365
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="/ui/icons.svg?v=1985dcea9d46#i-arrow-up-right"></use></svg
+                ></a>
+              </li>
+            </ul>
           </div>
-        </div>
-      </section>
-      <section class="hh-partnership" id="alianza-colmenero" aria-labelledby="partnership-title">
-        <div class="hh-partnership__inner">
-          <div class="hh-partnership__signature">
-            <span class="hh-partnership__optimatiza">Opti<span>matiza</span></span>
-            <span class="hh-partnership__join" aria-hidden="true">+</span>
-            <img class="hh-partnership__logo" src="/img/logo-colmenero.webp?v=0c60f12f34d1" alt="Colmenero Consulting" width="680" height="155" loading="lazy" decoding="async">
-          </div>
-          <div class="hh-partnership__copy">
-            <p class="hh-partnership__label">Partner de Colmenero Consulting</p>
-            <h2 class="hh-partnership__title" id="partnership-title">Capacidades que se complementan.</h2>
-            <p class="hh-partnership__body">Optimatiza es partner de Colmenero Consulting, consultora española especializada en tecnología Microsoft. Juntos sumamos arquitectura de soluciones, consultoría, automatización y desarrollo para proyectos con empresas de distintos países.</p>
-            <div class="hh-partnership__actions">
-              <a class="hh-partnership__primary" href="https://optimatiza.com/contacto/">Conversemos sobre tu proyecto</a>
-              <a class="hh-partnership__secondary" href="https://colmeneroconsulting.es/">Conoce Colmenero Consulting</a>
-            </div>
-          </div>
-          <p class="hh-partnership__quality">Una colaboración centrada en la calidad de cada entrega.</p>
         </div>
       </section>
       <section
-        class="section"
-        id="colaboracion"
-        aria-labelledby="collaboration-title"
+        class="section alliance"
+        id="alianza-colmenero"
+        aria-labelledby="partnership-title"
       >
-        <div class="container">
-          <div class="section-heading">
-            <div>
-              <span class="section-label">Formas de colaborar</span>
-              <h2 id="collaboration-title">
-                Un alcance claro. Una forma de trabajar acordada.
-              </h2>
+        <div class="shell">
+          <div class="cell alliance-card">
+            <div class="lockup">
+              <span class="lockup-name">Opti<span>matiza</span></span>
+              <span class="lockup-join" aria-hidden="true">+</span>
+              <img
+                class="lockup-logo"
+                src="/img/logo-colmenero.webp?v=0c60f12f34d1"
+                alt="Colmenero Consulting"
+                width="680"
+                height="155"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
-            <p>Desde El Salvador, podemos valorar una colaboración con España, Latinoamérica, equipos hispanohablantes de Estados Unidos y otros mercados. Antes de empezar acordamos alcance, capacidad, idioma y solape horario. Español nativo e inglés técnico escrito.</p>
+            <div class="alliance-copy">
+              <p class="badge alliance-label">
+                <span class="dot" aria-hidden="true"></span>Partner de Colmenero
+                Consulting
+              </p>
+              <h2 id="partnership-title">Capacidades que se complementan.</h2>
+              <p>
+                Optimatiza es partner de Colmenero Consulting, consultora
+                española especializada en tecnología Microsoft. Juntos sumamos
+                arquitectura de soluciones, consultoría, automatización y
+                desarrollo para proyectos con empresas de distintos países.
+              </p>
+              <div class="alliance-actions">
+                <a class="btn btn-primary" href="https://optimatiza.com/contacto/"
+                  >Conversemos sobre tu proyecto<span class="visually-hidden">
+                    en Optimatiza</span
+                  >
+                  <svg class="icon icon-out" aria-hidden="true" focusable="false">
+                    <use href="/ui/icons.svg?v=1985dcea9d46#i-arrow-up-right"></use></svg
+                ></a>
+                <a class="link" href="https://colmeneroconsulting.es/"
+                  >Conoce Colmenero Consulting
+                  <svg class="icon icon-out" aria-hidden="true" focusable="false">
+                    <use href="/ui/icons.svg?v=1985dcea9d46#i-arrow-up-right"></use></svg
+                ></a>
+              </div>
+            </div>
+            <p class="alliance-quality">
+              Una colaboración centrada en la calidad de cada entrega.
+            </p>
           </div>
-          <div class="collaboration-grid">
-            <article class="collaboration-card">
+        </div>
+      </section>
+      <section class="section" id="colaboracion" aria-labelledby="collaboration-title">
+        <div class="shell">
+          <div class="section-head">
+            <p class="section-name">Formas de colaborar</p>
+            <h2 id="collaboration-title">
+              <span class="h-line">Un alcance claro.</span>
+              <span class="h-line">Una forma de trabajar acordada.</span>
+            </h2>
+            <p class="section-note">
+              Desde El Salvador, podemos valorar una colaboración con España,
+              Latinoamérica, equipos hispanohablantes de Estados Unidos y otros
+              mercados. Antes de empezar acordamos alcance, capacidad, idioma y
+              solape horario. Español nativo e inglés técnico escrito.
+            </p>
+          </div>
+          <div class="modes">
+            <article class="cell mode mode-service">
+              <p class="badge mode-channel">Servicios mediante Optimatiza</p>
               <h3>Continuidad técnica</h3>
               <p>
                 Desarrollo, mantenimiento y evolución de soluciones, con
@@ -1295,39 +1535,44 @@
                 senior para consultoras.
               </p>
               <a
-                class="text-link"
+                class="link"
                 href="https://optimatiza.com/acompanamiento-tecnologico/"
-                >Conocer el acompañamiento</a
-              ><small>Servicios mediante Optimatiza</small>
+                >Conocer el acompañamiento
+                <svg class="icon icon-out" aria-hidden="true" focusable="false">
+                  <use href="/ui/icons.svg?v=1985dcea9d46#i-arrow-up-right"></use></svg
+              ></a>
             </article>
-            <article class="collaboration-card">
+            <article class="cell mode mode-service">
+              <p class="badge mode-channel">Servicios mediante Optimatiza</p>
               <h3>Un proyecto concreto</h3>
               <p>
                 Una aplicación, una integración o una automatización. Definimos
                 el proceso, los entregables y cómo validar el trabajo.
               </p>
-              <a
-                class="text-link"
-                href="https://optimatiza.com/contacto/"
-                >Conversar sobre el proyecto</a
-              ><small>Servicios mediante Optimatiza</small>
+              <a class="link" href="https://optimatiza.com/contacto/"
+                >Conversar sobre el proyecto
+                <svg class="icon icon-out" aria-hidden="true" focusable="false">
+                  <use href="/ui/icons.svg?v=1985dcea9d46#i-arrow-up-right"></use></svg
+              ></a>
             </article>
-            <article class="collaboration-card">
+            <article class="cell mode mode-direct">
+              <p class="badge mode-channel">Conversación directa conmigo</p>
               <h3>Un rol en tu equipo</h3>
               <p>
                 Una oportunidad de incorporación 100% remota, con
                 responsabilidades, coordinación y horario acordados.
               </p>
               <a
-                class="text-link"
+                class="link"
                 href="#contacto"
                 data-contact-reason="Vacante o rol remoto"
-                >Proponer un rol remoto</a
-              ><small>Conversación directa conmigo</small>
+                >Proponer un rol remoto
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="/ui/icons.svg?v=1985dcea9d46#i-arrow-down"></use></svg
+              ></a>
             </article>
           </div>
-          <div class="resources"><div><h3>Servicios para empresas y consultoras.</h3><p>Cada servicio se gestiona mediante Optimatiza. Revisa el alcance técnico y las opciones de implementación antes de conversar sobre tu proyecto.</p></div><div class="resources-links"><a class="resource-link" href="https://optimatiza.com/power-platform/">Arquitectura Power Platform</a><a class="resource-link" href="https://optimatiza.com/aplicaciones-empresariales/#desarrollo-react-nextjs">Aplicaciones React y Next.js</a><a class="resource-link" href="https://optimatiza.com/data-business-intelligence/">Datos y Power BI</a><a class="resource-link" href="https://optimatiza.com/integracion-sistemas/#migracion-google-microsoft">Integración y transición a Microsoft 365</a></div></div>
-<div class="resources">
+          <div class="cell explore">
             <div>
               <h3>Explora mi trabajo con más detalle.</h3>
               <p>
@@ -1336,52 +1581,87 @@
                 profesional facilita compartir mi perfil con tu equipo.
               </p>
             </div>
-            <div class="resources-links">
-              <a class="resource-link" href="/laboratorio/"
-                >Explorar el laboratorio</a
-              ><a class="resource-link" href="/publicaciones/"
-                >Leer publicaciones técnicas</a
-              ><a class="resource-link" href="/colaboracion/"
-                >Compartir el paquete profesional</a
-              ><a class="resource-link" href="https://bitcoinacademy.tech/"
-                >Ver Bitcoin Academy</a
-              >
-            </div>
+            <ul class="explore-links">
+              <li>
+                <a href="/laboratorio/"
+                  >Explorar el laboratorio
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="/ui/icons.svg?v=1985dcea9d46#i-arrow-right"></use></svg
+                ></a>
+              </li>
+              <li>
+                <a href="/publicaciones/"
+                  >Leer publicaciones técnicas
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="/ui/icons.svg?v=1985dcea9d46#i-arrow-right"></use></svg
+                ></a>
+              </li>
+              <li>
+                <a href="/colaboracion/"
+                  >Compartir el paquete profesional
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="/ui/icons.svg?v=1985dcea9d46#i-arrow-right"></use></svg
+                ></a>
+              </li>
+              <li>
+                <a href="https://bitcoinacademy.tech/"
+                  >Ver Bitcoin Academy
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="/ui/icons.svg?v=1985dcea9d46#i-arrow-up-right"></use></svg
+                ></a>
+              </li>
+            </ul>
           </div>
         </div>
       </section>
-      <section
-        class="section contact"
-        id="contacto"
-        aria-labelledby="contact-title"
-      >
-        <div class="container">
-          <div class="contact-grid">
+      <section class="section contact" id="contacto" aria-labelledby="contact-title">
+        <div class="shell">
+          <div class="bento contact-grid">
             <div class="contact-copy">
-              <span class="section-label">Contacto directo</span>
+              <p class="section-name">Contacto directo</p>
               <h2 id="contact-title">Hablemos de lo que necesitas resolver.</h2>
               <p>
                 Cuéntame el contexto, el proceso o el rol que tienes en mente.
                 Con esa información podemos valorar el encaje y acordar el
                 siguiente paso.
               </p>
-              <div class="contact-links">
-                <a href="mailto:henriquezbh5@gmail.com"
-                  >henriquezbh5@gmail.com</a
-                ><a href="https://wa.me/50371928070">WhatsApp +503 7192 8070</a
-                ><a
+              <div class="contact-direct">
+                <a
+                  class="btn btn-ghost channel channel-whatsapp"
+                  href="https://wa.me/50371928070"
+                  ><svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="/ui/icons.svg?v=1985dcea9d46#i-whatsapp"></use></svg
+                  >WhatsApp +503 7192 8070</a
+                >
+                <a
+                  class="btn btn-ghost channel channel-linkedin"
                   href="https://www.linkedin.com/in/humberto-wilfredo-henriquez-benitez/"
+                  ><svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="/ui/icons.svg?v=1985dcea9d46#i-linkedin"></use></svg
                   >Perfil en LinkedIn</a
-                ><a href="/docs/CV-Humberto-Henriquez.pdf" download
-                  >Descargar CV</a
                 >
               </div>
-              <dl class="working-terms">
+              <ul class="contact-more">
+                <li>
+                  <a class="link" href="mailto:henriquezbh5@gmail.com"
+                    ><svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="/ui/icons.svg?v=1985dcea9d46#i-mail"></use></svg
+                    >henriquezbh5@gmail.com</a
+                  >
+                </li>
+                <li>
+                  <a class="link" href="/docs/CV-Humberto-Henriquez.pdf" download
+                    ><svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="/ui/icons.svg?v=1985dcea9d46#i-download"></use></svg
+                    >Descargar CV</a
+                  >
+                </li>
+              </ul>
+              <dl class="terms">
                 <div>
                   <dt>Modalidad</dt>
                   <dd>100% remoto</dd>
                 </div>
-
                 <div>
                   <dt>Idiomas</dt>
                   <dd>Español nativo · Inglés técnico escrito</dd>
@@ -1398,11 +1678,15 @@
               </p>
             </div>
             <form
-              class="contact-form"
+              class="cell contact-form"
               id="contactForm"
               action="https://formspree.io/f/xeevjelz"
               method="POST"
               aria-describedby="contactDataNote"
+              data-sending="Enviando…"
+              data-success="Mensaje recibido. Te responderé en horario hábil."
+              data-error="No se pudo enviar el mensaje. Hemos conservado tu texto. Puedes intentarlo de nuevo o "
+              data-alternative="escribirme por correo"
             >
               <input
                 type="hidden"
@@ -1417,7 +1701,7 @@
                 autocomplete="off"
               />
               <div class="form-row">
-                <div class="form-field">
+                <div class="field">
                   <label for="cf-name">Nombre</label
                   ><input
                     id="cf-name"
@@ -1429,7 +1713,7 @@
                     placeholder="Nombre y empresa"
                   />
                 </div>
-                <div class="form-field">
+                <div class="field">
                   <label for="cf-email">Correo</label
                   ><input
                     id="cf-email"
@@ -1442,7 +1726,7 @@
                   />
                 </div>
               </div>
-              <div class="form-field">
+              <div class="field">
                 <label for="cf-tipo">Motivo <span>(opcional)</span></label
                 ><select id="cf-tipo" name="tipo">
                   <option value="">Selecciona un motivo</option>
@@ -1461,7 +1745,7 @@
                   <option value="Otro">Otro</option>
                 </select>
               </div>
-              <div class="form-field">
+              <div class="field">
                 <label for="cf-msg">Mensaje</label
                 ><textarea
                   id="cf-msg"
@@ -1472,7 +1756,7 @@
                   placeholder="Cuéntame el contexto y qué necesitas resolver."
                 ></textarea>
               </div>
-              <button class="button" id="formSend" type="submit">
+              <button class="btn btn-primary" id="formSend" type="submit">
                 Enviar mensaje
               </button>
               <p
@@ -1494,8 +1778,8 @@
             aria-labelledby="faq-title"
           >
             <h3 id="faq-title">Antes de colaborar</h3>
-            <div>
-              <details>
+            <div class="faq-list">
+              <details name="faq">
                 <summary>¿Puedo contar contigo de forma continua?</summary>
                 <p>
                   Podemos acordar una colaboración externa con continuidad a
@@ -1504,7 +1788,7 @@
                   que necesite tu equipo.
                 </p>
               </details>
-              <details>
+              <details name="faq">
                 <summary>
                   ¿Puedes integrarte al equipo de una consultora?
                 </summary>
@@ -1515,7 +1799,7 @@
                   documentación y seguimiento.
                 </p>
               </details>
-              <details>
+              <details name="faq">
                 <summary>¿También valoras incorporarte a una empresa?</summary>
                 <p>
                   Sí, puedo valorar oportunidades de incorporación 100% remota.
@@ -1523,7 +1807,7 @@
                   modalidad de contratación para conversar sobre el encaje.
                 </p>
               </details>
-              <details>
+              <details name="faq">
                 <summary>¿Cómo coordinamos el trabajo desde otro país?</summary>
                 <p>
                   Trabajo desde San Salvador. Acordamos una franja de solape,
@@ -1537,16 +1821,23 @@
         </div>
       </section>
     </main>
-    <footer class="footer">
-      <div class="container">
+    <footer class="site-footer">
+      <div class="shell">
         <div class="footer-top">
           <div>
             <p class="footer-title">Humberto Henríquez</p>
             <p class="footer-description">
-              Arquitecto de Soluciones. Fundador y CEO de Optimatiza. Partner de Colmenero Consulting.
+              Arquitecto de Soluciones. Fundador y CEO de Optimatiza. Partner de
+              Colmenero Consulting.
             </p>
             <div class="assistant-slot">
-              <button class="text-link" id="novaTrigger" hidden>
+              <button
+                class="link"
+                id="novaTrigger"
+                type="button"
+                data-unavailable="No se pudo abrir NOVA. Inténtalo de nuevo o consulta el perfil profesional."
+                hidden
+              >
                 Consultar mi perfil con NOVA
               </button>
               <p>Asistente de IA del sitio. Se abre cuando lo solicitas.</p>
@@ -1554,12 +1845,10 @@
             </div>
           </div>
           <nav class="footer-links" aria-label="Más sobre mi trabajo">
-            <a class="footer-link" href="/perfil/">Perfil</a
-            ><a class="footer-link" href="/publicaciones/">Publicaciones</a
-            ><a class="footer-link" href="/laboratorio/">Laboratorio</a
-            ><a class="footer-link" href="https://optimatiza.com/"
-              >Optimatiza</a
-            >
+            <a href="/perfil/">Perfil</a
+            ><a href="/publicaciones/">Publicaciones</a
+            ><a href="/laboratorio/">Laboratorio</a
+            ><a href="https://optimatiza.com/">Optimatiza</a>
           </nav>
         </div>
         <div class="footer-bottom">

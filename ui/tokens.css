@@ -1,0 +1,165 @@
+/*
+ * Design tokens: dark architectural theme.
+ * Loaded first; every other stylesheet in /ui/ reads these custom properties.
+ */
+
+/* ---- Typefaces (self-hosted variable fonts, SIL OFL 1.1) ---- */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/plus-jakarta-sans-var.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono-var.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Metric-matched local fallbacks: the text keeps its box while the web font loads. */
+@font-face {
+  font-family: "Plus Jakarta Sans Fallback";
+  src: local("Arial");
+  size-adjust: 105.45%;
+  ascent-override: 98.44%;
+  descent-override: 21.05%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "JetBrains Mono Fallback";
+  src: local("Consolas");
+  size-adjust: 109.13%;
+  ascent-override: 93.47%;
+  descent-override: 27.49%;
+  line-gap-override: 0%;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg: #0a0d12;
+  --surface: #11161f;
+  --surface-raised: #161c27;
+  --surface-sunken: #0d1118;
+  --line: #1e2633;
+  --line-strong: #2c3749;
+  /* Edge of form fields: 3.3:1 against --surface, so the field is found without its label. */
+  --field-line: #5b6b82;
+
+  /* Text. Contrast on --surface: ink 16.6:1, text 9.7:1, muted 5.9:1. */
+  --ink: #f2f5fa;
+  --text: #b4becd;
+  --muted: #8794a8;
+
+  /* Accents. Cobalt marks actions, selection and the primary path; emerald marks what is
+     current: a live state, the present stage of a path, an active alliance. Neither decorates. */
+  --cobalt: #3b82f6;
+  --cobalt-text: #7ab0ff;
+  --cobalt-wash: rgb(59 130 246 / 0.12);
+  --emerald: #10b981;
+  --emerald-text: #34d399;
+  --emerald-wash: rgb(16 185 129 / 0.12);
+  /* Only inside diagrams, for a state that needs attention. */
+  --amber: #f5b547;
+  --amber-wash: rgb(245 181 71 / 0.12);
+  --danger-text: #ffa198;
+
+  /* Light plate for third-party logos drawn for light backgrounds. */
+  --plate: #f3f6fb;
+  --plate-ink: #0b1220;
+  --on-cobalt: #05080f;
+
+  /* Type */
+  --font-sans: "Plus Jakarta Sans", "Plus Jakarta Sans Fallback", system-ui,
+    -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "JetBrains Mono Fallback", ui-monospace,
+    "Cascadia Mono", Consolas, monospace;
+
+  --size-display: clamp(2.875rem, 1.45rem + 5.7vw, 5.5rem);
+  --size-h2: clamp(1.875rem, 1.5rem + 1.55vw, 2.875rem);
+  --size-h3-lg: clamp(1.5rem, 1.38rem + 0.5vw, 1.75rem);
+  --size-h3: clamp(1.1875rem, 1.14rem + 0.2vw, 1.3125rem);
+  --size-lead: clamp(1.0625rem, 1.02rem + 0.2vw, 1.1875rem);
+  --size-body: 1rem;
+  --size-small: 0.875rem;
+  --size-meta: 0.75rem;
+
+  /* Space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --gap: clamp(0.75rem, 0.5rem + 0.9vw, 1.25rem);
+  --pad-cell: clamp(1.25rem, 0.9rem + 1.5vw, 2.25rem);
+  --section-y: clamp(3.5rem, 2.4rem + 4.4vw, 6rem);
+  --shell: 77.5rem;
+  --gutter: clamp(1.25rem, 0.2rem + 4.4vw, 2.5rem);
+
+  /* Shape: the radius steps down with the hierarchy. */
+  --radius-sheet: 1.25rem;
+  --radius-card: 0.875rem;
+  --radius-control: 0.625rem;
+  --radius-badge: 0.375rem;
+
+  --header-h: 4.5rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (max-width: 47.9375rem) {
+  :root {
+    --header-h: 4rem;
+    --radius-sheet: 1rem;
+    --radius-card: 0.75rem;
+  }
+}
+
+/* Narrow phones and high zoom: the gutter gives its width to the content. */
+@media (max-width: 22.5rem) {
+  :root {
+    --gutter: 1rem;
+  }
+}
+
+/* Paper: the same tokens on white, so every component prints without a list of exceptions. */
+@media print {
+  :root {
+    color-scheme: light;
+    --bg: #fff;
+    --surface: #fff;
+    --surface-raised: #fff;
+    --surface-sunken: #fff;
+    --line: #c7cfdb;
+    --line-strong: #9aa6b8;
+    --field-line: #6b7686;
+    --ink: #000;
+    --text: #1a1f29;
+    --muted: #4b5563;
+    --cobalt: #1d4ed8;
+    --cobalt-text: #1d4ed8;
+    --cobalt-wash: transparent;
+    --emerald: #047857;
+    --emerald-text: #047857;
+    --emerald-wash: transparent;
+    --amber: #92400e;
+    --amber-wash: transparent;
+    --danger-text: #b42318;
+    --on-cobalt: #fff;
+  }
+}
