@@ -460,6 +460,12 @@
     max-width: 54ch;
     font-size: 0.9375rem;
   }
+  @media (min-width: 62rem) {
+    /* Side by side, both cards reserve two lines so their hairlines start level. */
+    .project:not(.project-lead) .project-examine dd {
+      min-height: 3.3em;
+    }
+  }
   .projects-note {
     grid-column: 1 / -1;
     display: flex;
@@ -774,7 +780,7 @@
       transform: scale(0.84);
     }
   }
-  @container scn (min-width: 34rem) {
+  @container scn (min-width: 36rem) {
     /* The inputs take the width of their longest row, up to a limit, in either language. */
     .scn-body {
       grid-template-columns: fit-content(15rem) minmax(0, 1fr);
@@ -1227,6 +1233,15 @@
   .stack[data-filter="web"] .layer:not([data-layer="web"]) {
     display: none;
   }
+  /* The layer left on top by a filter drops its separator: it would double the card edge. */
+  .stack:has(input[value="data"]:checked) [data-layer="data"],
+  .stack:has(input[value="web"]:checked) [data-layer="web"] {
+    border-top: 0;
+  }
+  .stack[data-filter="data"] [data-layer="data"],
+  .stack[data-filter="web"] [data-layer="web"] {
+    border-top: 0;
+  }
   .layer.is-entering {
     animation: layer-enter 0.28s var(--ease) both;
   }
@@ -1273,6 +1288,10 @@
     gap: var(--space-5);
     align-content: start;
     padding: var(--space-2) var(--pad-cell) 0 0;
+  }
+  .career-path > .link,
+  .education > .link {
+    justify-self: start;
   }
   .path {
     display: grid;
@@ -2023,7 +2042,6 @@
       max-height: 100vh;
       max-height: 100dvh;
       overflow-y: auto;
-      overscroll-behavior: contain;
     }
     .header-inner {
       flex-wrap: wrap;
