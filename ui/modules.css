@@ -83,16 +83,21 @@
   padding: clamp(1rem, 2vw, 1.6rem);
 }
 .pe-case-title {
-  margin: 0;
-  font: 650 clamp(1.65rem, 3vw, 2.5rem)/1.1 var(--sans);
-  letter-spacing: -0.055em;
+  margin: 0 0 1.25rem;
+  font: 650 clamp(1.4rem, 2.1vw, 1.78rem)/1.19 var(--sans);
+  letter-spacing: -0.04em;
   color: var(--text);
+  text-wrap: balance;
+}
+@media (min-width: 39.01rem) {
+  .pe-case-title { min-height: 2.38em; }
 }
 .pe-case-type {
-  margin: 0.4rem 0 1.2rem;
-  color: var(--muted);
-  font-size: 0.98rem;
+  margin: 0 0 0.65rem;
+  color: var(--tone);
+  font: 500 0.8rem/1.5 var(--mono);
 }
+.pe-related { gap: 0.4rem; }
 .pe-tab-list {
   display: flex;
   flex-wrap: wrap;

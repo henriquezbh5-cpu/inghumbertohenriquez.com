@@ -50,6 +50,7 @@
         setMenu(false);
     });
     desktop.addEventListener("change", () => setMenu(false));
+    document.documentElement.classList.add("js");
   }
 
   const languageLinks = [...document.querySelectorAll("a[data-lang]")];

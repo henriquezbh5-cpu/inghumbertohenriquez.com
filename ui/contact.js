@@ -53,6 +53,11 @@
         signal: controller.signal,
       });
       if (!response.ok) throw new Error(`Form endpoint answered ${response.status}`);
+      const receipt = await response.json();
+      // Formspree returns a next URL. Never navigate to a value from the response.
+      const confirmed = receipt?.ok === true || typeof receipt?.next === "string";
+      if (!confirmed || receipt.ok === false || receipt.error || receipt.errors?.length)
+        throw new Error("Missing receipt");
       form.reset();
       report("success", text.success ?? "");
     } catch {

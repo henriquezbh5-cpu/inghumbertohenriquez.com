@@ -507,8 +507,13 @@
   line-height: 1.6;
 }
 .cv-form .form-status:empty {
-  display: none;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
+.cv-form:target { border-color: var(--mint); }
 .cv-form .is-success {
   color: var(--mint);
 }

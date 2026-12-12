@@ -6,7 +6,7 @@
 
 - Full name: Humberto Wilfredo Henríquez Benítez. Professional name: Humberto Henríquez Benítez.
 - Role: Solutions Architect · Founder & CEO of Optimatiza · Partner of Colmenero Consulting.
-- Company: [Optimatiza](https://optimatiza.com/), an automation and artificial intelligence firm he founded and leads.
+- Company: [Optimatiza](https://optimatiza.com/en/), an automation and artificial intelligence firm he founded and leads.
 - Alliance: Optimatiza is a partner of [Colmenero Consulting](https://colmeneroconsulting.es/), a Spanish consulting firm specialising in Microsoft technology.
 - Education:
   - Master’s degree in Data Science, Universidad Europea del Atlántico (Spain), 2022–2026.
@@ -16,7 +16,7 @@
 - Track record: until October 2026, automation and Power Platform specialist at Netser Group, a managed IT services company, where he built and documented more than 160 automations and more than eleven internal business applications in production. Since September 2026, Power Platform solutions architect on Colmenero Consulting projects.
 - Specialties: solution architecture, Microsoft Power Platform (Power Apps, Power Automate, Dataverse, Power BI, Copilot Studio), AI agents with human oversight, RPA, systems integration, data science and business intelligence.
 - Location: San Salvador, El Salvador. Fully remote work.
-- Official profiles: [LinkedIn](https://www.linkedin.com/in/humberto-wilfredo-henriquez-benitez/) · [GitHub](https://github.com/henriquezbh5-cpu) · [Optimatiza](https://optimatiza.com/nosotros/) · [Instagram](https://www.instagram.com/humberh5/) · [YouTube](https://www.youtube.com/@Benitezh5).
+- Official profiles: [LinkedIn](https://www.linkedin.com/in/humberto-wilfredo-henriquez-benitez/) · [GitHub](https://github.com/henriquezbh5-cpu) · [Optimatiza](https://optimatiza.com/en/nosotros/) · [Instagram](https://www.instagram.com/humberh5/) · [YouTube](https://www.youtube.com/@Benitezh5).
 - Namesakes: other people are named Humberto Henríquez. This information refers only to Humberto Wilfredo Henríquez Benítez, a systems engineer based in San Salvador.
 
 ## Personal website
